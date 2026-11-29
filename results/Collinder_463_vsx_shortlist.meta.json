@@ -1,0 +1,12 @@
+{
+ "script": "05d_vsx_shortlist.py",
+ "run_utc": "2026-11-29T13:38:04+00:00",
+ "source": "results\\Collinder_463_new_variable_candidates.csv",
+ "weak_highpass": "results\\Collinder_463_weak_highpass.csv",
+ "n_in": 38,
+ "tiers": {
+  "C": 26,
+  "B": 8,
+  "A": 4
+ }
+}

@@ -112,6 +112,7 @@ def process_star(row, size):
                     continue
                 ph = photometry(tpf, ra, dec)
                 try:
+                    tpf.hdu.close()  # Windows では開いたままだと消せない（04h と同じ）
                     os.remove(tpf.path)
                 except Exception:
                     pass

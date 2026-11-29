@@ -44,10 +44,11 @@ python scripts/03_literature_xmatch.py results/Collinder_463_members_p0.0_dr3var
 | `04d_multifreq.py` | 1 星の多周波数解析（連続セクターの組ごと、3 組以上で再現したものを採用） |
 | `04e_hf_limits.py` | 24 c/d〜ナイキスト周波数の探索と検出限界 |
 | `04f_tess_census.py` | 星団の所属星全員の一括解析（QLP） |
-| `04g_tesscut_census.py` | QLP のない星の自前測光（拡張フェーズ用、本番の母数には入れない。未実行） |
+| `04g_tesscut_census.py` | QLP のない星の自前測光（拡張フェーズ用、本番の母数には入れない。84 星中 22 星で再現した周波数あり、帰属は未確認） |
 | `04h_tesscut_attribution.py` | 検出のあった星全員の帰属判定（TESScut の重心、2 セクター） |
 | `04i_census_summary.py` | 最終集計（手作業・04h・04j の判定をまとめる） |
 | `04j_prf_localize.py` | 帰属未定の星を、全セクターの星の像の当てはめで決め直す |
+| `04k_weak_highpass.py` | ハイパスを弱めて、0.5 c/d 未満の信号を 1 星ずつ確かめ直す |
 
 本番の流れ：
 ```
@@ -64,9 +65,16 @@ python scripts/04i_census_summary.py Collinder_463
 | `05_select_clusters.py` | HR23 の星団表から候補を絞る（TESS のセクター数・混み・arXiv の件数など） |
 | `05b_finalist_checks.py` | 最終候補の所属星ごとの混み具合と CMD |
 | `05c_new_variable_check.py` | 帰属確認済みの変光が既存のカタログにないかの照合 |
+| `05d_vsx_shortlist.py` | 05c の星を、VSX に報告する候補の段（A/B/C/保留）に分ける（報告は手作業） |
+| `06_blog_figures.py` | ブログ用の図（CMD、光の混入の振幅マップ）→ `results/blog_figs/` |
 
-### 6. DR4（未着手）
-DR4 公開後に 02 を DR4 のテーブルで回し、DR3 で判定なしだった星を DR4 がどう扱うかを見る。
+### 6. DR4（準備だけ済み）
+```
+python scripts/02b_dr4_crossmatch.py --probe                                   # 公開日にまず表と列の一覧を取る
+python scripts/02b_dr4_crossmatch.py data/Collinder_463_members_p0.0.csv       # 一覧に合わせて引数を直してから照合
+```
+- DR4 の表の名前や、source_id が DR3 から変わるかどうかは公開前にはわからない（推測で既定値を置いている）。対応表がなければ位置で照合する。
+- DR3 で判定なしだった星、TESS で帰属を確かめた 38 星、帰属未定の 14 星を DR4 がどう扱うかを見る。
 
 ## 方針と限界
 - 推測で書いた部分は notes で「推測」と明記している。

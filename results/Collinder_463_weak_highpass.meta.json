@@ -1,0 +1,16 @@
+{
+ "script": "04k_weak_highpass.py",
+ "run_utc": "2026-11-29T13:37:48+00:00",
+ "ids": [
+  534451647121364608,
+  534351041807028736
+ ],
+ "settings": {
+  "hp3d": 3.0,
+  "hp10d": 10.0,
+  "hp30d": 30.0
+ },
+ "fmin_c/d": 0.05,
+ "fmax_c/d": 10.0,
+ "data": "TESS QLP sap_flux, quality==0"
+}

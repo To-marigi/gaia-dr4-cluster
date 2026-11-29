@@ -1,0 +1,14 @@
+{
+  "cluster": "Collinder_463",
+  "lc_source": "TESScut self photometry",
+  "cutout_size": 7,
+  "n_selected": 84,
+  "status_counts": {
+    "ok": 84
+  },
+  "n_with_robust_freq": 22,
+  "n_robust_freqs_total": 37,
+  "photometry": "quality==0; background = median of pixels >=2 px from target; aperture 1px/2x2/3x3 chosen by min point-to-point noise per sector",
+  "analysis": "same as 04f (analyse_bysec)",
+  "run_utc": "2026-11-29T13:38:30+00:00"
+}
