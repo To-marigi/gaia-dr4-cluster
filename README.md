@@ -90,3 +90,6 @@ DR4 公開後に 02 を DR4 のテーブルで回し、DR3 で判定なしだっ
 ```
 pip install -r requirements.txt
 ```
+
+## ライセンス
+MIT（`LICENSE`）。ただし `data/` と `results/` の元になったカタログ・観測データ（Hunt & Reffert 2023、Gaia、TESS など）は、それぞれの提供元の条件に従う。使うときは元の論文やデータを引用してください。
