@@ -1,0 +1,33 @@
+{
+  "input": "data/NGC_6811_members_p0.0.csv",
+  "members_meta": {
+    "catalog": "J/A+A/673/A114",
+    "table": "J/A+A/673/A114/members",
+    "cluster": "NGC_6811",
+    "prob_min": 0.0,
+    "n_members": 435,
+    "n_members_all_prob": 435,
+    "n_catalog_clusters_table": 435,
+    "source_col": "GaiaDR3",
+    "prob_col": "Prob",
+    "vizier_server": "vizier.cfa.harvard.edu",
+    "astroquery_version": "0.4.11",
+    "fetched_utc": "2026-11-28T00:01:06+00:00"
+  },
+  "tap_service": "ARI-Heidelberg",
+  "tap_url": "https://gaia.ari.uni-heidelberg.de/tap",
+  "query": "SELECT m.source_id, g.phot_g_mean_mag, g.bp_rp, g.phot_variable_flag,\n       c.best_class_name, c.best_class_score,\n       s.num_selected_g_fov\nFROM tap_upload.members AS m\nJOIN gaiadr3.gaia_source AS g ON g.source_id = m.source_id\nLEFT JOIN gaiadr3.vari_classifier_result AS c ON c.source_id = m.source_id\nLEFT JOIN gaiadr3.vari_summary AS s ON s.source_id = m.source_id",
+  "n_uploaded": 435,
+  "n_matched_gaia_source": 435,
+  "missing_source_ids": [],
+  "n_phot_variable_flag_VARIABLE": 82,
+  "n_with_classifier_result": 82,
+  "classifier_classes": {
+    "SOLAR_LIKE": 42,
+    "DSCT|GDOR|SXPHE": 34,
+    "RS": 4,
+    "ECL": 2
+  },
+  "n_VARIABLE_without_classifier_result": 0,
+  "fetched_utc": "2026-11-28T00:01:36+00:00"
+}

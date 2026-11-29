@@ -1,0 +1,66 @@
+{
+  "source_id": 534345956566095360,
+  "f0_c/d": 48.6315,
+  "cutout_size": 11,
+  "sectors": [
+    {
+      "sector": 58,
+      "n_frames": 11692,
+      "cadence_min": 3.3,
+      "peak_snr_pixel_xy": [
+        5,
+        6
+      ],
+      "peak_snr": 10.3,
+      "n_pixels_snr_gt3": 18,
+      "amp_centroid_xy": [
+        5.31,
+        6.06
+      ],
+      "target_xy": [
+        5.5,
+        5.82
+      ],
+      "centroid_to_target_px": 0.3,
+      "nearest_stars_to_centroid": [
+        {
+          "source_id": 534345956566095360,
+          "G": 12.49,
+          "xy": [
+            5.5,
+            5.82
+          ],
+          "dist_px": 0.3
+        },
+        {
+          "source_id": 534345922206357888,
+          "G": 16.11,
+          "xy": [
+            3.59,
+            7.76
+          ],
+          "dist_px": 2.42
+        },
+        {
+          "source_id": 534345956566092544,
+          "G": 15.01,
+          "xy": [
+            6.64,
+            3.85
+          ],
+          "dist_px": 2.59
+        },
+        {
+          "source_id": 534345887846623744,
+          "G": 14.31,
+          "xy": [
+            5.52,
+            8.66
+          ],
+          "dist_px": 2.61
+        }
+      ]
+    }
+  ],
+  "fetched_utc": "2026-11-29T05:29:03+00:00"
+}

@@ -1,0 +1,17 @@
+# 取り直せる大きなキャッシュ（スクリプトを回すと自動でダウンロードされる）
+data/tess_cache/
+data/kepler_cache/
+data/tesscut_lc/
+data/_upload.xml
+
+# Python
+__pycache__/
+*.pyc
+
+# 動作確認用の出力（本番の結果ではない）
+results/*_test*
+results/*_test_*
+
+# 未公開の原稿と内部の引き継ぎメモ（公開するなら下の行を消す）
+blog/
+HANDOFF.md

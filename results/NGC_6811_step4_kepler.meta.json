@@ -1,0 +1,20 @@
+{
+  "cluster": "NGC_6811",
+  "input": "results/NGC_6811_literature_xmatch.csv",
+  "lightkurve_version": "2.6.0",
+  "data": "Kepler long cadence PDCSAP, author=Kepler (MAST)",
+  "quarters_requested": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "tolerance": 0.02,
+  "selection_rules": "（xmatch 表から機械的に選ぶ。p≥0.5 のみ）:\n  rot  : Meibom+2011 と Curtis+2019 の両方に周期がある星を Curtis の周期順に並べ、5 分位点の 5 星\n  puls : Uytterhoeven+2011 の dSct / gDor / hybrid のうち、主周波数が長時間露出のナイキスト（24.47 c/d）未満の星\n  eb   : Kepler 食連星カタログ（KEBC）の星のうち、周期 < 60 d（4 四半期で食が十分入る）\n  cand : DR3 で VARIABLE だが既知変光星の文献に載っていない星（Kepler データがある星のみ）",
+  "n_targets": 18,
+  "verdicts_validation": {
+    "match": 12,
+    "harmonic(P/2)": 3
+  },
+  "fetched_utc": "2026-11-28T01:01:14+00:00"
+}

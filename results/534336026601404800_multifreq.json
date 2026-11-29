@@ -1,0 +1,37 @@
+{
+  "source_id": 534336026601404800,
+  "data": "TESS QLP sap_flux",
+  "sector_groups": [
+    "18+19",
+    "24+25",
+    "52",
+    "58+59",
+    "78+79",
+    "85+86"
+  ],
+  "freq_range_c/d": [
+    0.4,
+    24.0
+  ],
+  "snr_stop": 4.0,
+  "min_groups_for_robust": 3,
+  "robust_frequencies": [],
+  "combination_candidates": [],
+  "all_clusters": [
+    {
+      "freq_mean_c/d": 0.4402,
+      "freq_std_c/d": 0.0,
+      "n_groups": 1,
+      "groups": [
+        "78+79"
+      ],
+      "amp_ppt_median": 0.26,
+      "amp_ppt_range": [
+        0.26,
+        0.26
+      ]
+    }
+  ],
+  "note": "TESS の 21″ 画素では近傍星の光が混ざるので、振幅は下限（薄められている）",
+  "fetched_utc": "2026-11-29T05:19:22+00:00"
+}

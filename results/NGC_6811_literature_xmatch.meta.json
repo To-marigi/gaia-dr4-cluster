@@ -1,0 +1,167 @@
+{
+  "cluster": "NGC_6811",
+  "members_meta": {
+    "catalog": "J/A+A/673/A114",
+    "table": "J/A+A/673/A114/members",
+    "cluster": "NGC_6811",
+    "prob_min": 0.0,
+    "n_members": 435,
+    "n_members_all_prob": 435,
+    "n_catalog_clusters_table": 435,
+    "source_col": "GaiaDR3",
+    "prob_col": "Prob",
+    "vizier_server": "vizier.cfa.harvard.edu",
+    "astroquery_version": "0.4.11",
+    "fetched_utc": "2026-11-28T00:01:06+00:00"
+  },
+  "vari_input": "results/NGC_6811_members_p0.0_dr3vari.csv",
+  "match_radius_arcsec": 2.0,
+  "epoch_propagation": "Gaia 2016.0 → J2000.0 linear pm",
+  "cone_center_j2000_deg": [
+    294.35453,
+    46.36842
+  ],
+  "cone_radius_arcmin": 41.32,
+  "literature_keys_counted_in_n_lit": [
+    "sandquist2016",
+    "curtis2019",
+    "meibom2011",
+    "kebc",
+    "mcquillan2014",
+    "santos2021",
+    "uytterhoeven2011",
+    "tkachenko2013",
+    "vsx"
+  ],
+  "sources": {
+    "sandquist2016": {
+      "vizier_table": "J/ApJ/831/11/field",
+      "description": "Sandquist+2016 NGC 6811 field の脈動星（Type=p）",
+      "vizier_server": "vizier.cfa.harvard.edu",
+      "counted_in_n_lit": true,
+      "n_in_cone": 52,
+      "n_matched_members": 45,
+      "n_matched_members_p0.5": 28,
+      "n_extra_hits_same_member": 0
+    },
+    "curtis2019": {
+      "vizier_table": "J/ApJ/879/49/table1",
+      "description": "Curtis+2019 NGC 6811 所属星の自転周期",
+      "vizier_server": "vizier.cfa.harvard.edu",
+      "counted_in_n_lit": true,
+      "n_in_cone": 170,
+      "n_matched_members": 160,
+      "n_matched_members_p0.5": 97,
+      "n_extra_hits_same_member": 0,
+      "n_matched_with_same_gaia_id": 156
+    },
+    "meibom2011": {
+      "vizier_table": "J/ApJ/733/L9/table1",
+      "description": "Meibom+2011 NGC 6811 所属星の自転周期",
+      "vizier_server": "vizier.cfa.harvard.edu",
+      "counted_in_n_lit": true,
+      "n_in_cone": 71,
+      "n_matched_members": 66,
+      "n_matched_members_p0.5": 48,
+      "n_extra_hits_same_member": 0
+    },
+    "kebc": {
+      "vizier_table": "J/AJ/151/68/catalog",
+      "description": "Kepler 食連星カタログ第3版（Kirk+2016）",
+      "vizier_server": "vizier.cfa.harvard.edu",
+      "counted_in_n_lit": true,
+      "n_in_cone": 69,
+      "n_matched_members": 8,
+      "n_matched_members_p0.5": 6,
+      "n_extra_hits_same_member": 0
+    },
+    "mcquillan2014": {
+      "vizier_table": "J/ApJS/211/24/table1",
+      "description": "McQuillan+2014 Kepler 自転周期",
+      "vizier_server": "vizier.cfa.harvard.edu",
+      "counted_in_n_lit": true,
+      "n_in_cone": 662,
+      "n_matched_members": 112,
+      "n_matched_members_p0.5": 71,
+      "n_extra_hits_same_member": 0
+    },
+    "santos2021": {
+      "vizier_table": "J/ApJS/255/17/table1",
+      "description": "Santos+2021 Kepler 自転周期",
+      "vizier_server": "vizier.cfa.harvard.edu",
+      "counted_in_n_lit": true,
+      "n_in_cone": 921,
+      "n_matched_members": 127,
+      "n_matched_members_p0.5": 84,
+      "n_extra_hits_same_member": 1
+    },
+    "uytterhoeven2011": {
+      "vizier_table": "J/A+A/534/A125/table3",
+      "description": "Uytterhoeven+2011 Kepler A–F 星の δ Sct / γ Dor / hybrid 分類",
+      "vizier_server": "vizier.cfa.harvard.edu",
+      "counted_in_n_lit": true,
+      "n_in_cone": 24,
+      "n_matched_members": 17,
+      "n_matched_members_p0.5": 9,
+      "n_extra_hits_same_member": 0
+    },
+    "tkachenko2013": {
+      "vizier_table": "J/A+A/556/A52/target",
+      "description": "Tkachenko+2013 Kepler γ Dor 候補の分類",
+      "vizier_server": "vizier.cfa.harvard.edu",
+      "counted_in_n_lit": true,
+      "n_in_cone": 1,
+      "n_matched_members": 0,
+      "n_matched_members_p0.5": 0,
+      "n_extra_hits_same_member": 0
+    },
+    "vsx": {
+      "vizier_table": "B/vsx/vsx",
+      "description": "VSX（AAVSO）Gaia由来を除く",
+      "vizier_server": "vizier.cfa.harvard.edu",
+      "counted_in_n_lit": true,
+      "n_in_cone": 2585,
+      "n_matched_members": 174,
+      "n_matched_members_p0.5": 105,
+      "n_extra_hits_same_member": 0
+    },
+    "vsx_gaia": {
+      "vizier_table": "B/vsx/vsx",
+      "description": "VSX のうち Gaia 由来の登録（DR3と循環するので参考）",
+      "vizier_server": "vizier.cfa.harvard.edu",
+      "counted_in_n_lit": false,
+      "n_in_cone": 168,
+      "n_matched_members": 16,
+      "n_matched_members_p0.5": 12,
+      "n_extra_hits_same_member": 0
+    },
+    "debosscher2011": {
+      "vizier_table": "J/A+A/529/A89/q1-class",
+      "description": "Debosscher+2011 Kepler Q1 全星の自動分類（参考）",
+      "vizier_server": "vizier.cfa.harvard.edu",
+      "counted_in_n_lit": false,
+      "n_in_cone": 2351,
+      "n_matched_members": 140,
+      "n_matched_members_p0.5": 80,
+      "n_extra_hits_same_member": 0
+    }
+  },
+  "summary": {
+    "all": {
+      "n": 435,
+      "dr3_VARIABLE_and_lit": 75,
+      "dr3_VARIABLE_only": 7,
+      "lit_only": 189,
+      "neither": 164
+    },
+    "p0.5": {
+      "n": 205,
+      "dr3_VARIABLE_and_lit": 49,
+      "dr3_VARIABLE_only": 3,
+      "lit_only": 107,
+      "neither": 46
+    }
+  },
+  "n_unmatched_cluster_specific": 22,
+  "fetched_utc": "2026-11-29T05:10:18+00:00"
+}

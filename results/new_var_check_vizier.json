@@ -1,0 +1,57 @@
+{
+ "J/ApJS/268/4": {
+  "desc": "Fetherolf+2023 TESS 2分ケイデンスの変光星",
+  "tables": [
+   "J/ApJS/268/4/table1",
+   "J/ApJS/268/4/table3"
+  ],
+  "n_in_cone": 8,
+  "hits": []
+ },
+ "J/A+A/666/A142": {
+  "desc": "Skarka+2022 TESS 北天の A-F 型脈動星",
+  "tables": [],
+  "n_in_cone": 0,
+  "hits": []
+ },
+ "J/A+A/652/A120": {
+  "desc": "IJspeert+2021 TESS の OBA 型星の変光",
+  "tables": [
+   "J/A+A/652/A120/oba-cat"
+  ],
+  "n_in_cone": 17,
+  "hits": [
+   {
+    "table": "J/A+A/652/A120/oba-cat",
+    "source_id": 534289327417472512
+   },
+   {
+    "table": "J/A+A/652/A120/oba-cat",
+    "tic": "402814788"
+   }
+  ]
+ },
+ "J/ApJS/258/16": {
+  "desc": "Prsa+2022 TESS 食連星（S1-26）",
+  "tables": [
+   "J/ApJS/258/16/tess-ebs"
+  ],
+  "n_in_cone": 1,
+  "hits": []
+ },
+ "J/MNRAS/503/200": {
+  "desc": "（確認用）",
+  "tables": [],
+  "n_in_cone": 0,
+  "hits": []
+ },
+ "J/A+A/674/A36": {
+  "desc": "Gaia DR3 変光星の分類（参考）",
+  "tables": [],
+  "n_in_cone": 0,
+  "hits": []
+ },
+ "J/ApJS/268/4/table1_byTIC": {
+  "hits": []
+ }
+}

@@ -1,0 +1,98 @@
+{
+  "cluster": "Collinder_463",
+  "n_members_p05_G155": 246,
+  "status": {
+    "ok": 162,
+    "no_qlp": 84
+  },
+  "final_class": {
+    "no_qlp": 84,
+    "no_detection": 80,
+    "attributed": 43,
+    "contaminated": 20,
+    "ambiguous": 14,
+    "low_conf_below_0.5": 5
+  },
+  "attributed_with_unresolved_neighbor": 0,
+  "by_G": [
+    {
+      "G": "(0.0, 11.0]",
+      "n_qlp": 28,
+      "attributed": 6,
+      "ambiguous": 4,
+      "rate_lower": 0.214,
+      "rate_upper": 0.357,
+      "rate_floor_lower": 0.071,
+      "rate_floor_upper": 0.071,
+      "median_limit_0.4-5_ppt": 0.075
+    },
+    {
+      "G": "(11.0, 12.0]",
+      "n_qlp": 39,
+      "attributed": 5,
+      "ambiguous": 4,
+      "rate_lower": 0.128,
+      "rate_upper": 0.231,
+      "rate_floor_lower": 0.051,
+      "rate_floor_upper": 0.077,
+      "median_limit_0.4-5_ppt": 0.151
+    },
+    {
+      "G": "(12.0, 13.0]",
+      "n_qlp": 44,
+      "attributed": 16,
+      "ambiguous": 4,
+      "rate_lower": 0.364,
+      "rate_upper": 0.455,
+      "rate_floor_lower": 0.25,
+      "rate_floor_upper": 0.273,
+      "median_limit_0.4-5_ppt": 0.264
+    },
+    {
+      "G": "(13.0, 14.0]",
+      "n_qlp": 47,
+      "attributed": 16,
+      "ambiguous": 2,
+      "rate_lower": 0.34,
+      "rate_upper": 0.383,
+      "rate_floor_lower": 0.277,
+      "rate_floor_upper": 0.298,
+      "median_limit_0.4-5_ppt": 0.518
+    },
+    {
+      "G": "(14.0, 14.5]",
+      "n_qlp": 4,
+      "attributed": 0,
+      "ambiguous": 0,
+      "rate_lower": 0.0,
+      "rate_upper": 0.0,
+      "rate_floor_lower": 0.0,
+      "rate_floor_upper": 0.0,
+      "median_limit_0.4-5_ppt": 0.792
+    }
+  ],
+  "floor_ppt": 0.8,
+  "dr3_vs_tess": {
+    "ambiguous": {
+      "NOT_AVAILABLE": 14,
+      "VARIABLE": 0
+    },
+    "attributed": {
+      "NOT_AVAILABLE": 38,
+      "VARIABLE": 5
+    },
+    "contaminated": {
+      "NOT_AVAILABLE": 20,
+      "VARIABLE": 0
+    },
+    "low_conf_below_0.5": {
+      "NOT_AVAILABLE": 5,
+      "VARIABLE": 0
+    },
+    "no_detection": {
+      "NOT_AVAILABLE": 79,
+      "VARIABLE": 1
+    }
+  },
+  "run_utc": "2026-11-29T08:57:41+00:00"
+}

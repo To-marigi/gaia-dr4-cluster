@@ -1,0 +1,350 @@
+{
+  "source_id": 534327604166028416,
+  "data": "TESS QLP sap_flux",
+  "sector_groups": [
+    "18+19",
+    "24+25",
+    "52",
+    "58+59",
+    "78+79",
+    "85+86"
+  ],
+  "freq_range_c/d": [
+    0.4,
+    24.0
+  ],
+  "snr_stop": 4.0,
+  "min_groups_for_robust": 3,
+  "robust_frequencies": [
+    {
+      "freq_mean_c/d": 2.5161,
+      "freq_std_c/d": 0.0121,
+      "n_groups": 6,
+      "groups": [
+        "18+19",
+        "24+25",
+        "52",
+        "58+59",
+        "78+79",
+        "85+86"
+      ],
+      "amp_ppt_median": 1.89,
+      "amp_ppt_range": [
+        0.815,
+        62.457
+      ]
+    },
+    {
+      "freq_mean_c/d": 2.5809,
+      "freq_std_c/d": 0.0239,
+      "n_groups": 6,
+      "groups": [
+        "18+19",
+        "24+25",
+        "52",
+        "58+59",
+        "78+79",
+        "85+86"
+      ],
+      "amp_ppt_median": 1.79,
+      "amp_ppt_range": [
+        0.832,
+        2.257
+      ]
+    },
+    {
+      "freq_mean_c/d": 2.5138,
+      "freq_std_c/d": 0.0141,
+      "n_groups": 4,
+      "groups": [
+        "18+19",
+        "24+25",
+        "58+59",
+        "78+79"
+      ],
+      "amp_ppt_median": 1.78,
+      "amp_ppt_range": [
+        0.848,
+        61.908
+      ]
+    },
+    {
+      "freq_mean_c/d": 5.0022,
+      "freq_std_c/d": 0.0046,
+      "n_groups": 4,
+      "groups": [
+        "18+19",
+        "24+25",
+        "58+59",
+        "78+79"
+      ],
+      "amp_ppt_median": 0.3,
+      "amp_ppt_range": [
+        0.264,
+        0.328
+      ]
+    },
+    {
+      "freq_mean_c/d": 5.107,
+      "freq_std_c/d": 0.0021,
+      "n_groups": 3,
+      "groups": [
+        "24+25",
+        "58+59",
+        "78+79"
+      ],
+      "amp_ppt_median": 0.47,
+      "amp_ppt_range": [
+        0.436,
+        0.534
+      ]
+    },
+    {
+      "freq_mean_c/d": 10.0306,
+      "freq_std_c/d": 0.0003,
+      "n_groups": 3,
+      "groups": [
+        "18+19",
+        "58+59",
+        "78+79"
+      ],
+      "amp_ppt_median": 0.28,
+      "amp_ppt_range": [
+        0.213,
+        0.32
+      ]
+    },
+    {
+      "freq_mean_c/d": 5.0511,
+      "freq_std_c/d": 0.0041,
+      "n_groups": 3,
+      "groups": [
+        "18+19",
+        "58+59",
+        "78+79"
+      ],
+      "amp_ppt_median": 0.25,
+      "amp_ppt_range": [
+        0.242,
+        0.289
+      ]
+    },
+    {
+      "freq_mean_c/d": 2.6231,
+      "freq_std_c/d": 0.009,
+      "n_groups": 3,
+      "groups": [
+        "18+19",
+        "58+59",
+        "78+79"
+      ],
+      "amp_ppt_median": 0.23,
+      "amp_ppt_range": [
+        0.203,
+        0.272
+      ]
+    }
+  ],
+  "combination_candidates": [
+    "f1≈1f4-f3",
+    "f1≈1f5-f2",
+    "f1≈1f7-f3",
+    "f2≈1f5-f1",
+    "f2≈1f5-f3",
+    "f3≈1f4-f1",
+    "f3≈1f5-f2",
+    "f3≈1f5-f8",
+    "f3≈1f7-f1",
+    "f4≈1f1+f3",
+    "f4≈1f3+f1",
+    "f4≈1f6-f7",
+    "f4≈2f1",
+    "f4≈2f3",
+    "f5≈1f1+f2",
+    "f5≈1f2+f1",
+    "f5≈1f2+f3",
+    "f5≈1f3+f2",
+    "f5≈1f3+f8",
+    "f5≈1f8+f3",
+    "f6≈1f4+f7",
+    "f6≈1f7+f4",
+    "f6≈2f4",
+    "f7≈1f1+f3",
+    "f7≈1f3+f1",
+    "f7≈1f6-f4",
+    "f7≈2f1",
+    "f7≈2f3",
+    "f8≈1f5-f3"
+  ],
+  "all_clusters": [
+    {
+      "freq_mean_c/d": 2.5161,
+      "freq_std_c/d": 0.0121,
+      "n_groups": 6,
+      "groups": [
+        "18+19",
+        "24+25",
+        "52",
+        "58+59",
+        "78+79",
+        "85+86"
+      ],
+      "amp_ppt_median": 1.89,
+      "amp_ppt_range": [
+        0.815,
+        62.457
+      ]
+    },
+    {
+      "freq_mean_c/d": 2.5809,
+      "freq_std_c/d": 0.0239,
+      "n_groups": 6,
+      "groups": [
+        "18+19",
+        "24+25",
+        "52",
+        "58+59",
+        "78+79",
+        "85+86"
+      ],
+      "amp_ppt_median": 1.79,
+      "amp_ppt_range": [
+        0.832,
+        2.257
+      ]
+    },
+    {
+      "freq_mean_c/d": 2.5138,
+      "freq_std_c/d": 0.0141,
+      "n_groups": 4,
+      "groups": [
+        "18+19",
+        "24+25",
+        "58+59",
+        "78+79"
+      ],
+      "amp_ppt_median": 1.78,
+      "amp_ppt_range": [
+        0.848,
+        61.908
+      ]
+    },
+    {
+      "freq_mean_c/d": 5.0022,
+      "freq_std_c/d": 0.0046,
+      "n_groups": 4,
+      "groups": [
+        "18+19",
+        "24+25",
+        "58+59",
+        "78+79"
+      ],
+      "amp_ppt_median": 0.3,
+      "amp_ppt_range": [
+        0.264,
+        0.328
+      ]
+    },
+    {
+      "freq_mean_c/d": 5.107,
+      "freq_std_c/d": 0.0021,
+      "n_groups": 3,
+      "groups": [
+        "24+25",
+        "58+59",
+        "78+79"
+      ],
+      "amp_ppt_median": 0.47,
+      "amp_ppt_range": [
+        0.436,
+        0.534
+      ]
+    },
+    {
+      "freq_mean_c/d": 10.0306,
+      "freq_std_c/d": 0.0003,
+      "n_groups": 3,
+      "groups": [
+        "18+19",
+        "58+59",
+        "78+79"
+      ],
+      "amp_ppt_median": 0.28,
+      "amp_ppt_range": [
+        0.213,
+        0.32
+      ]
+    },
+    {
+      "freq_mean_c/d": 5.0511,
+      "freq_std_c/d": 0.0041,
+      "n_groups": 3,
+      "groups": [
+        "18+19",
+        "58+59",
+        "78+79"
+      ],
+      "amp_ppt_median": 0.25,
+      "amp_ppt_range": [
+        0.242,
+        0.289
+      ]
+    },
+    {
+      "freq_mean_c/d": 2.6231,
+      "freq_std_c/d": 0.009,
+      "n_groups": 3,
+      "groups": [
+        "18+19",
+        "58+59",
+        "78+79"
+      ],
+      "amp_ppt_median": 0.23,
+      "amp_ppt_range": [
+        0.203,
+        0.272
+      ]
+    },
+    {
+      "freq_mean_c/d": 2.5536,
+      "freq_std_c/d": 0.0,
+      "n_groups": 1,
+      "groups": [
+        "58+59"
+      ],
+      "amp_ppt_median": 1.11,
+      "amp_ppt_range": [
+        1.112,
+        1.112
+      ]
+    },
+    {
+      "freq_mean_c/d": 2.3858,
+      "freq_std_c/d": 0.0,
+      "n_groups": 1,
+      "groups": [
+        "18+19"
+      ],
+      "amp_ppt_median": 0.28,
+      "amp_ppt_range": [
+        0.282,
+        0.282
+      ]
+    },
+    {
+      "freq_mean_c/d": 5.1748,
+      "freq_std_c/d": 0.0,
+      "n_groups": 1,
+      "groups": [
+        "78+79"
+      ],
+      "amp_ppt_median": 0.19,
+      "amp_ppt_range": [
+        0.194,
+        0.194
+      ]
+    }
+  ],
+  "note": "TESS の 21″ 画素では近傍星の光が混ざるので、振幅は下限（薄められている）",
+  "fetched_utc": "2026-11-29T05:20:16+00:00"
+}

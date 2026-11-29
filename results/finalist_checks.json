@@ -1,0 +1,102 @@
+{
+  "NGC_6811": {
+    "crowding": {
+      "n_tess": 134,
+      "tap_server": "ARI-Heidelberg",
+      "flux_ratio_21_median": 0.15,
+      "n_flux_ratio_21_le_0.1": 61,
+      "frac_flux_ratio_21_le_0.1": 0.455,
+      "n_flux_ratio_21_gt_1": 24,
+      "flux_ratio_median": 4.169,
+      "flux_ratio_p90": 26.179,
+      "n_flux_ratio_gt_0.1": 128,
+      "n_flux_ratio_gt_0.5": 116,
+      "n_flux_ratio_gt_1": 105,
+      "frac_flux_ratio_le_0.1": 0.045
+    },
+    "cmd": {
+      "n_with_color": 205,
+      "n_tess_with_ridge": 133,
+      "n_tess_blue_outliers_0.15": 2,
+      "frac_tess_blue_outliers": 0.015,
+      "resid_mad_tess": 0.023,
+      "n_tess_low_prob_0.5_0.7": 56
+    },
+    "run_utc": "2026-11-29T04:17:03+00:00"
+  },
+  "Collinder_463": {
+    "crowding": {
+      "n_tess": 246,
+      "tap_server": "ARI-Heidelberg",
+      "flux_ratio_21_median": 0.0,
+      "n_flux_ratio_21_le_0.1": 200,
+      "frac_flux_ratio_21_le_0.1": 0.813,
+      "n_flux_ratio_21_gt_1": 11,
+      "flux_ratio_median": 0.537,
+      "flux_ratio_p90": 9.325,
+      "n_flux_ratio_gt_0.1": 186,
+      "n_flux_ratio_gt_0.5": 127,
+      "n_flux_ratio_gt_1": 107,
+      "frac_flux_ratio_le_0.1": 0.244
+    },
+    "cmd": {
+      "n_with_color": 454,
+      "n_tess_with_ridge": 236,
+      "n_tess_blue_outliers_0.15": 1,
+      "frac_tess_blue_outliers": 0.004,
+      "resid_mad_tess": 0.06,
+      "n_tess_low_prob_0.5_0.7": 70
+    },
+    "run_utc": "2026-11-29T04:17:07+00:00"
+  },
+  "NGC_2287": {
+    "crowding": {
+      "n_tess": 325,
+      "tap_server": "ARI-Heidelberg",
+      "flux_ratio_21_median": 0.0,
+      "n_flux_ratio_21_le_0.1": 211,
+      "frac_flux_ratio_21_le_0.1": 0.649,
+      "n_flux_ratio_21_gt_1": 33,
+      "flux_ratio_median": 1.907,
+      "flux_ratio_p90": 34.687,
+      "n_flux_ratio_gt_0.1": 275,
+      "n_flux_ratio_gt_0.5": 238,
+      "n_flux_ratio_gt_1": 215,
+      "frac_flux_ratio_le_0.1": 0.154
+    },
+    "cmd": {
+      "n_with_color": 598,
+      "n_tess_with_ridge": 315,
+      "n_tess_blue_outliers_0.15": 0,
+      "frac_tess_blue_outliers": 0.0,
+      "resid_mad_tess": 0.031,
+      "n_tess_low_prob_0.5_0.7": 85
+    },
+    "run_utc": "2026-11-29T04:17:12+00:00"
+  },
+  "IC_2488": {
+    "crowding": {
+      "n_tess": 222,
+      "tap_server": "ARI-Heidelberg",
+      "flux_ratio_21_median": 0.196,
+      "n_flux_ratio_21_le_0.1": 91,
+      "frac_flux_ratio_21_le_0.1": 0.41,
+      "n_flux_ratio_21_gt_1": 54,
+      "flux_ratio_median": 6.76,
+      "flux_ratio_p90": 51.308,
+      "n_flux_ratio_gt_0.1": 214,
+      "n_flux_ratio_gt_0.5": 190,
+      "n_flux_ratio_gt_1": 176,
+      "frac_flux_ratio_le_0.1": 0.036
+    },
+    "cmd": {
+      "n_with_color": 431,
+      "n_tess_with_ridge": 212,
+      "n_tess_blue_outliers_0.15": 0,
+      "frac_tess_blue_outliers": 0.0,
+      "resid_mad_tess": 0.042,
+      "n_tess_low_prob_0.5_0.7": 84
+    },
+    "run_utc": "2026-11-29T04:17:16+00:00"
+  }
+}

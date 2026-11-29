@@ -1,0 +1,28 @@
+{
+  "source_id": 534336026601404800,
+  "G": 11.231304168701172,
+  "neighbors_within_63arcsec_brighter_than_G+3": [],
+  "neighbor_flux_ratio": 0.0,
+  "n_qlp_products": 11,
+  "status": "ok",
+  "sectors": [
+    "TESS Sector 18",
+    "TESS Sector 19",
+    "TESS Sector 24",
+    "TESS Sector 25",
+    "TESS Sector 52",
+    "TESS Sector 58",
+    "TESS Sector 59",
+    "TESS Sector 78",
+    "TESS Sector 79",
+    "TESS Sector 85",
+    "TESS Sector 86"
+  ],
+  "n_points": 63534,
+  "median_cadence_min": 3.3,
+  "rms_ppt": 2.175,
+  "f_best_c/d": 0.06604,
+  "amp_best_ppt": 0.496,
+  "snr_best": 10.8,
+  "fetched_utc": "2026-11-29T05:13:24+00:00"
+}

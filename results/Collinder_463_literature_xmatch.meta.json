@@ -1,0 +1,90 @@
+{
+  "cluster": "Collinder_463",
+  "members_meta": {
+    "catalog": "J/A+A/673/A114",
+    "table": "J/A+A/673/A114/members",
+    "cluster": "Collinder_463",
+    "prob_min": 0.0,
+    "n_members": 725,
+    "n_members_all_prob": 725,
+    "n_catalog_clusters_table": 725,
+    "source_col": "GaiaDR3",
+    "prob_col": "Prob",
+    "vizier_server": "vizier.cfa.harvard.edu",
+    "astroquery_version": "0.4.11",
+    "fetched_utc": "2026-11-29T05:08:28+00:00"
+  },
+  "vari_input": "results/Collinder_463_members_p0.0_dr3vari.csv",
+  "match_radius_arcsec": 2.0,
+  "epoch_propagation": "Gaia 2016.0 → J2000.0 linear pm",
+  "cone_center_j2000_deg": [
+    26.87898,
+    71.77575
+  ],
+  "cone_radius_arcmin": 176.65,
+  "literature_keys_counted_in_n_lit": [
+    "vsx",
+    "ztf_chen2020",
+    "asassn_v"
+  ],
+  "sources": {
+    "vsx": {
+      "vizier_table": "B/vsx/vsx",
+      "description": "VSX（AAVSO）Gaia由来を除く",
+      "vizier_server": "vizier.cfa.harvard.edu",
+      "counted_in_n_lit": true,
+      "n_in_cone": 1325,
+      "n_matched_members": 17,
+      "n_matched_members_p0.5": 9,
+      "n_extra_hits_same_member": 0
+    },
+    "ztf_chen2020": {
+      "vizier_table": "J/ApJS/249/18/table2",
+      "description": "ZTF 周期変光星カタログ（Chen+2020）",
+      "vizier_server": "vizier.cfa.harvard.edu",
+      "counted_in_n_lit": true,
+      "n_in_cone": 1051,
+      "n_matched_members": 17,
+      "n_matched_members_p0.5": 9,
+      "n_extra_hits_same_member": 0
+    },
+    "asassn_v": {
+      "vizier_table": "II/366/catv2021",
+      "description": "ASAS-SN 変光星カタログ（2021年版）",
+      "vizier_server": "vizier.cfa.harvard.edu",
+      "counted_in_n_lit": true,
+      "n_in_cone": 377,
+      "n_matched_members": 0,
+      "n_matched_members_p0.5": 0,
+      "n_extra_hits_same_member": 0
+    },
+    "vsx_gaia": {
+      "vizier_table": "B/vsx/vsx",
+      "description": "VSX のうち Gaia 由来の登録（DR3と循環するので参考）",
+      "vizier_server": "vizier.cfa.harvard.edu",
+      "counted_in_n_lit": false,
+      "n_in_cone": 5114,
+      "n_matched_members": 138,
+      "n_matched_members_p0.5": 102,
+      "n_extra_hits_same_member": 0
+    }
+  },
+  "summary": {
+    "all": {
+      "n": 725,
+      "dr3_VARIABLE_and_lit": 6,
+      "dr3_VARIABLE_only": 138,
+      "lit_only": 11,
+      "neither": 570
+    },
+    "p0.5": {
+      "n": 454,
+      "dr3_VARIABLE_and_lit": 3,
+      "dr3_VARIABLE_only": 102,
+      "lit_only": 6,
+      "neither": 343
+    }
+  },
+  "n_unmatched_cluster_specific": 0,
+  "fetched_utc": "2026-11-29T05:10:28+00:00"
+}

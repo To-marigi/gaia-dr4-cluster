@@ -1,0 +1,217 @@
+{
+  "source_id": 534269265630193280,
+  "data": "TESS QLP sap_flux",
+  "sector_groups": [
+    "18+19",
+    "25",
+    "52",
+    "58",
+    "78+79",
+    "85+86"
+  ],
+  "freq_range_c/d": [
+    0.4,
+    24.0
+  ],
+  "snr_stop": 4.0,
+  "min_groups_for_robust": 3,
+  "robust_frequencies": [
+    {
+      "freq_mean_c/d": 17.1726,
+      "freq_std_c/d": 0.0005,
+      "n_groups": 6,
+      "groups": [
+        "18+19",
+        "25",
+        "52",
+        "58",
+        "78+79",
+        "85+86"
+      ],
+      "amp_ppt_median": 5.63,
+      "amp_ppt_range": [
+        5.037,
+        6.202
+      ]
+    },
+    {
+      "freq_mean_c/d": 1.8586,
+      "freq_std_c/d": 0.0006,
+      "n_groups": 6,
+      "groups": [
+        "18+19",
+        "25",
+        "52",
+        "58",
+        "78+79",
+        "85+86"
+      ],
+      "amp_ppt_median": 4.26,
+      "amp_ppt_range": [
+        3.643,
+        4.351
+      ]
+    },
+    {
+      "freq_mean_c/d": 17.5696,
+      "freq_std_c/d": 0.0013,
+      "n_groups": 6,
+      "groups": [
+        "18+19",
+        "25",
+        "52",
+        "58",
+        "78+79",
+        "85+86"
+      ],
+      "amp_ppt_median": 1.98,
+      "amp_ppt_range": [
+        1.722,
+        2.197
+      ]
+    },
+    {
+      "freq_mean_c/d": 1.0955,
+      "freq_std_c/d": 0.0035,
+      "n_groups": 3,
+      "groups": [
+        "18+19",
+        "52",
+        "78+79"
+      ],
+      "amp_ppt_median": 1.43,
+      "amp_ppt_range": [
+        1.357,
+        1.937
+      ]
+    }
+  ],
+  "combination_candidates": [],
+  "all_clusters": [
+    {
+      "freq_mean_c/d": 17.1726,
+      "freq_std_c/d": 0.0005,
+      "n_groups": 6,
+      "groups": [
+        "18+19",
+        "25",
+        "52",
+        "58",
+        "78+79",
+        "85+86"
+      ],
+      "amp_ppt_median": 5.63,
+      "amp_ppt_range": [
+        5.037,
+        6.202
+      ]
+    },
+    {
+      "freq_mean_c/d": 1.8586,
+      "freq_std_c/d": 0.0006,
+      "n_groups": 6,
+      "groups": [
+        "18+19",
+        "25",
+        "52",
+        "58",
+        "78+79",
+        "85+86"
+      ],
+      "amp_ppt_median": 4.26,
+      "amp_ppt_range": [
+        3.643,
+        4.351
+      ]
+    },
+    {
+      "freq_mean_c/d": 17.5696,
+      "freq_std_c/d": 0.0013,
+      "n_groups": 6,
+      "groups": [
+        "18+19",
+        "25",
+        "52",
+        "58",
+        "78+79",
+        "85+86"
+      ],
+      "amp_ppt_median": 1.98,
+      "amp_ppt_range": [
+        1.722,
+        2.197
+      ]
+    },
+    {
+      "freq_mean_c/d": 1.0955,
+      "freq_std_c/d": 0.0035,
+      "n_groups": 3,
+      "groups": [
+        "18+19",
+        "52",
+        "78+79"
+      ],
+      "amp_ppt_median": 1.43,
+      "amp_ppt_range": [
+        1.357,
+        1.937
+      ]
+    },
+    {
+      "freq_mean_c/d": 2.0926,
+      "freq_std_c/d": 0.0016,
+      "n_groups": 2,
+      "groups": [
+        "18+19",
+        "78+79"
+      ],
+      "amp_ppt_median": 0.96,
+      "amp_ppt_range": [
+        0.916,
+        1.011
+      ]
+    },
+    {
+      "freq_mean_c/d": 2.4131,
+      "freq_std_c/d": 0.0014,
+      "n_groups": 2,
+      "groups": [
+        "18+19",
+        "78+79"
+      ],
+      "amp_ppt_median": 0.7,
+      "amp_ppt_range": [
+        0.658,
+        0.733
+      ]
+    },
+    {
+      "freq_mean_c/d": 1.023,
+      "freq_std_c/d": 0.0,
+      "n_groups": 1,
+      "groups": [
+        "18+19"
+      ],
+      "amp_ppt_median": 1.0,
+      "amp_ppt_range": [
+        1.001,
+        1.001
+      ]
+    },
+    {
+      "freq_mean_c/d": 7.416,
+      "freq_std_c/d": 0.0,
+      "n_groups": 1,
+      "groups": [
+        "78+79"
+      ],
+      "amp_ppt_median": 0.66,
+      "amp_ppt_range": [
+        0.661,
+        0.661
+      ]
+    }
+  ],
+  "note": "TESS の 21″ 画素では近傍星の光が混ざるので、振幅は下限（薄められている）",
+  "fetched_utc": "2026-11-29T05:21:39+00:00"
+}

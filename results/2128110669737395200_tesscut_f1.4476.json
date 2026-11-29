@@ -1,0 +1,124 @@
+{
+  "source_id": 2128110669737395200,
+  "f0_c/d": 1.4476,
+  "cutout_size": 11,
+  "sectors": [
+    {
+      "sector": 54,
+      "n_frames": 3571,
+      "cadence_min": 10.0,
+      "peak_snr_pixel_xy": [
+        5,
+        6
+      ],
+      "peak_snr": 6.8,
+      "n_pixels_snr_gt3": 6,
+      "amp_centroid_xy": [
+        5.54,
+        5.49
+      ],
+      "target_xy": [
+        5.47,
+        5.37
+      ],
+      "centroid_to_target_px": 0.13,
+      "nearest_stars_to_centroid": [
+        {
+          "source_id": 2128110669737395200,
+          "G": 13.2,
+          "xy": [
+            5.47,
+            5.37
+          ],
+          "dist_px": 0.13
+        },
+        {
+          "source_id": 2128110463578964352,
+          "G": 16.67,
+          "xy": [
+            5.58,
+            6.34
+          ],
+          "dist_px": 0.85
+        },
+        {
+          "source_id": 2128110566658177792,
+          "G": 14.66,
+          "xy": [
+            6.55,
+            6.02
+          ],
+          "dist_px": 1.14
+        },
+        {
+          "source_id": 2128110356198081536,
+          "G": 12.19,
+          "xy": [
+            5.83,
+            7.35
+          ],
+          "dist_px": 1.88
+        }
+      ]
+    },
+    {
+      "sector": 55,
+      "n_frames": 3771,
+      "cadence_min": 10.0,
+      "peak_snr_pixel_xy": [
+        6,
+        5
+      ],
+      "peak_snr": 8.7,
+      "n_pixels_snr_gt3": 5,
+      "amp_centroid_xy": [
+        5.87,
+        5.36
+      ],
+      "target_xy": [
+        5.78,
+        5.53
+      ],
+      "centroid_to_target_px": 0.2,
+      "nearest_stars_to_centroid": [
+        {
+          "source_id": 2128110669737395200,
+          "G": 13.2,
+          "xy": [
+            5.78,
+            5.53
+          ],
+          "dist_px": 0.2
+        },
+        {
+          "source_id": 2128110463578964352,
+          "G": 16.67,
+          "xy": [
+            6.26,
+            6.37
+          ],
+          "dist_px": 1.08
+        },
+        {
+          "source_id": 2128110566658177792,
+          "G": 14.66,
+          "xy": [
+            7.02,
+            5.68
+          ],
+          "dist_px": 1.19
+        },
+        {
+          "source_id": 2128110669737393408,
+          "G": 14.82,
+          "xy": [
+            6.67,
+            3.87
+          ],
+          "dist_px": 1.69
+        }
+      ]
+    }
+  ],
+  "fetched_utc": "2026-11-28T14:54:21+00:00"
+}
