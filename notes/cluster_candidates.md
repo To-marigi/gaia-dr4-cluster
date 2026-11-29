@@ -142,4 +142,4 @@ ADS はブロックされたままなので、代わりに **SIMBAD の文献一
 - TESS のサイクルの境目（S1/14/27/40/56/70/84/97）はおおよその区切り。
 
 ## ADS の確認（2026-11-29、ユーザーが SciX で実施）
-`abs:"Collinder 463"` 3 件、`title:"Collinder 463"` 2 件（計 3 本：Semionov 2020、Townsend 1975、Noormohammadi et al. 2024）。どれも変光星の調査ではない。詳細は notes/Collinder_463_known_variables.md の「ADS の最終確認」。本文検索（`full:`）は未実施。
+`abs:"Collinder 463"` 3 件、`title:"Collinder 463"` 2 件（計 3 本：Semionov 2020、Townsend 1975、Noormohammadi et al. 2024）。どれも変光星の調査ではない。詳細は notes/Collinder_463_known_variables.md の「ADS の最終確認」。本文検索 `full:"Collinder 463"` は 13 件、変光星の調査は 0 件（どれも大きなカタログの 1 行）。ADS の確認は完了。
