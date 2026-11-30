@@ -3,6 +3,7 @@ data/tess_cache/
 data/kepler_cache/
 data/tesscut_lc/
 data/_upload.xml
+data/gaia_epoch_dr3/
 
 # Python
 __pycache__/

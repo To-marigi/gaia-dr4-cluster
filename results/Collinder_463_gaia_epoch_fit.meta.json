@@ -1,0 +1,16 @@
+{
+ "script": "07_gaia_epoch_fit.py",
+ "run_utc": "2026-11-30T10:51:31+00:00",
+ "source": "VizieR I/355/epphot (vizier.cfa.harvard.edu)",
+ "n_targets_attributed": 43,
+ "n_with_epochs": 5,
+ "n_skipped_no_epochs": 38,
+ "n_freqs": 32,
+ "n_freqs_p_random_lt_0.01": 2,
+ "n_random": 500,
+ "random_freq_range": [
+  0.4,
+  25
+ ],
+ "seed": 463
+}

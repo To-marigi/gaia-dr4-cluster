@@ -67,6 +67,7 @@ python scripts/04i_census_summary.py Collinder_463
 | `05c_new_variable_check.py` | 帰属確認済みの変光が既存のカタログにないかの照合 |
 | `05d_vsx_shortlist.py` | 05c の星を、VSX に報告する候補の段（A/B/C/保留）に分ける（報告は手作業） |
 | `06_blog_figures.py` | ブログ用の図（CMD、光の混入の振幅マップ）→ `results/blog_figs/` |
+| `07_gaia_epoch_fit.py` | TESS の周波数が Gaia 自身の時系列でも見えるか（DR3 で試作：5 星中 2 星で一番強い周波数が見えた。DR4 では全星に回す予定） |
 
 ### 6. DR4（準備だけ済み）
 ```
