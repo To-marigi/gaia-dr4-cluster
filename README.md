@@ -49,6 +49,7 @@ python scripts/03_literature_xmatch.py results/Collinder_463_members_p0.0_dr3var
 | `04i_census_summary.py` | 最終集計（手作業・04h・04j の判定をまとめる） |
 | `04j_prf_localize.py` | 帰属未定の星を、全セクターの星の像の当てはめで決め直す |
 | `04k_weak_highpass.py` | ハイパスを弱めて、0.5 c/d 未満の信号を 1 星ずつ確かめ直す |
+| `04l_prf_lowfreq.py` | 0.5 c/d 未満の信号の帰属を 04j と同じ像の当てはめで調べる（1 星ずつ、台帳は書き換えない） |
 
 本番の流れ：
 ```

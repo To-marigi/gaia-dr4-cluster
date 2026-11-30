@@ -34,6 +34,7 @@ SIZE = 11
 CUT_DIR = "data/tess_cache/tesscut_prf"
 SECTORS = [52, 58, 59, 78, 79, 85, 86]
 OFFS = (-0.5, -0.4, -0.3, 0.3, 0.4, 0.5)
+HP_DAYS = 3.0   # 画素ごとの光度曲線から引く移動中央値の幅（04l が低い周波数用に書き換える）
 
 
 def sincos_fit(t, Y, f):
@@ -103,7 +104,7 @@ def process_star(sid, freqs):
             flat = flat - bkg[:, None]
             mean_img = flat.mean(axis=0).reshape(SIZE, SIZE)
             dt = np.median(np.diff(t))
-            det = flat - median_filter(flat, size=(max(3, int(round(3.0 / dt)) | 1), 1), mode="nearest")
+            det = flat - median_filter(flat, size=(max(3, int(round(HP_DAYS / dt)) | 1), 1), mode="nearest")
             sig = fit_sigma(mean_img, px, py, flux)
             G = gauss_img(px, py, sig).reshape(len(sids), -1)        # (星, 画素)
             used.append({"sector": sec, "sigma_px": round(float(sig), 2), "n_frames": len(t)})
