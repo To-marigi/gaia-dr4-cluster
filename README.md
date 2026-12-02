@@ -68,15 +68,24 @@ python scripts/04i_census_summary.py Collinder_463
 | `05c_new_variable_check.py` | 帰属確認済みの変光が既存のカタログにないかの照合 |
 | `05d_vsx_shortlist.py` | 05c の星を、VSX に報告する候補の段（A/B/C/保留）に分ける（報告は手作業） |
 | `06_blog_figures.py` | ブログ用の図（CMD、光の混入の振幅マップ）→ `results/blog_figs/` |
-| `07_gaia_epoch_fit.py` | TESS の周波数が Gaia 自身の時系列でも見えるか（DR3 で試作：5 星中 2 星で一番強い周波数が見えた。DR4 では全星に回す予定） |
+| `07_gaia_epoch_fit.py` | TESS の周波数が Gaia 自身の時系列でも見えるか（DR3 で試作、DR4 で 43 星全部） |
+| `02b_dr4_crossmatch.py` / `02c_dr4_vs_ledger.py` | DR4 の変光の判定を取って、台帳・DR3 と並べる |
+| `07b_fetch_dr4_epochs.py` | 帰属確認済みの星の DR4 時系列を ESA の DataLink から取る |
 
-### 6. DR4（準備だけ済み）
+### 6. DR4（2026-12-02 公開、照合済み）
 ```
-python scripts/02b_dr4_crossmatch.py --probe                                   # 公開日にまず表と列の一覧を取る
-python scripts/02b_dr4_crossmatch.py data/Collinder_463_members_p0.0.csv       # 一覧に合わせて引数を直してから照合
+python scripts/02b_dr4_crossmatch.py --probe                                    # 表と列の一覧
+python scripts/02b_dr4_crossmatch.py data/Collinder_463_members_p0.0.csv --service ARI
+python scripts/02c_dr4_vs_ledger.py Collinder_463                               # 台帳・DR3 と並べる（VSX 候補表の in_dr4 も埋める）
+python scripts/07b_fetch_dr4_epochs.py Collinder_463                            # 43 星の DR4 時系列（ESA DataLink）
+python scripts/07_gaia_epoch_fit.py Collinder_463 --epoch-dir data/gaia_epoch_dr4 --tag _dr4_local --local-df 0.005
 ```
-- DR4 の表の名前や、source_id が DR3 から変わるかどうかは公開前にはわからない（推測で既定値を置いている）。対応表がなければ位置で照合する。
-- DR3 で判定なしだった星、TESS で帰属を確かめた 38 星、帰属未定の 14 星を DR4 がどう扱うかを見る。
+- 02b は ARI の TAP（`gaiadr4`）で、`dr3_neighbourhood` を使って DR3 → DR4 を対応づける。公開直後で混んでいたので、ID を区切って問い合わせ、区切りごとに `data/_dr4_query_cache/` に保存して再開できるようにしてある。
+- 結果のまとめ（詳しくは `notes/Collinder_463_known_variables.md` の【DR4】）：
+  - DR4 の変光の判定は VARIABLE／NON_VARIABLE／POSSIBLE の 3 値。台帳 246 星では 95／135／16。
+  - TESS で帰属を確かめた 43 星：DR4 VARIABLE 10、POSSIBLE 5、NON_VARIABLE 28。VSX 候補の A の 4 星は全部 VARIABLE。
+  - DR4 の時系列で TESS の周波数を確かめると、43 星中 11 星で一番強い周波数が見えた。DR4 が NON_VARIABLE とした星のうち 2 星（534269093831472640、534296341103901824）でも、Gaia 自身の時系列に TESS と同じ周波数がはっきり出た。
+- 07 を DR4 の時系列に当てるときは `--local-df 0.005` を使う。TESS の周波数そのものでは、約 1950 日の期間で位相がずれて振幅が打ち消される（`_dr4` はその比較用に残している）。
 
 ## 方針と限界
 - 推測で書いた部分は notes で「推測」と明記している。
@@ -87,6 +96,7 @@ python scripts/02b_dr4_crossmatch.py data/Collinder_463_members_p0.0.csv       #
 ## データの出どころ
 - 所属星：Hunt & Reffert 2023（VizieR、CDS が止まっていたので CfA のミラー vizier.cfa.harvard.edu）
 - Gaia DR3：ARI Heidelberg の TAP（ESA のアーカイブが DR4 準備で止まっていたため）
+- Gaia DR4：ARI Heidelberg の TAP（公開日は ESA の TAP が回数制限で使えなかった）。時系列は ESA の DataLink
 - TESS：MAST（QLP の光度曲線、TESScut）。Kepler：MAST
 - 文献・カタログ：VizieR、SIMBAD（CfA ミラー）、arXiv API
 

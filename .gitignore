@@ -16,3 +16,7 @@ results/*_test_*
 # 未公開の原稿と内部の引き継ぎメモ（公開するなら下の行を消す）
 blog/
 HANDOFF.md
+data/_dr4_query_cache/
+data/gaia_epoch_dr4_raw/
+data/gaia_epoch_dr4/
+data/gaia_epoch_dr4_strict/

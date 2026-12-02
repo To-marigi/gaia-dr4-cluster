@@ -31,14 +31,14 @@ SERVICES = {"ESA": "https://gea.esac.esa.int/tap-server/tap", "ARI": "https://ga
 ap = argparse.ArgumentParser()
 ap.add_argument("members", nargs="?")
 ap.add_argument("--probe", action="store_true")
-ap.add_argument("--service", choices=list(SERVICES), default=None, help="省略時は ESA → ARI の順に試す")
+ap.add_argument("--service", choices=list(SERVICES), default=None, help="省略時は ESA → ARI の順に試す（公開日は ESA が 429 で ARI を使った）")
 ap.add_argument("--schema", default="gaiadr4")
 ap.add_argument("--xmatch-table", default="dr3_neighbourhood", help="DR3→DR4 の対応表。'none' なら位置で照合")
 ap.add_argument("--xmatch-dr3-col", default="dr3_source_id")
-ap.add_argument("--xmatch-dr4-col", default="dr4_source_id")
+ap.add_argument("--xmatch-dr4-col", default="source_id")  # DR4 の実際の列名（2026-12-02 確認）
 ap.add_argument("--vari-summary", default="vari_summary")
 ap.add_argument("--vari-class", default="vari_classifier_result")
-ap.add_argument("--class-col", default="best_class_name")
+ap.add_argument("--class-col", default="classifier_best_class_name")
 ap.add_argument("--radius-arcsec", type=float, default=1.0, help="位置で照合するときの半径")
 args = ap.parse_args()
 
@@ -49,15 +49,41 @@ def services():
         yield n, SERVICES[n]
 
 
-def run(q, uploads=None):
+def run(q, uploads=None, tries=4):
+    """公開直後は混む（ESA は 429、ARI は「busy」や切断）ので、サーバーごとに数回やり直す。"""
+    import time
     last = None
     for name, url in services():
-        try:
-            return pyvo.dal.TAPService(url).run_sync(q, uploads=uploads).to_table(), (name, url)
-        except Exception as e:
-            last = e
-            print(f"[warn] {name} 失敗: {str(e)[:200]}", file=sys.stderr)
+        for k in range(tries):
+            try:
+                return pyvo.dal.TAPService(url).run_sync(q, uploads=uploads, timeout=300).to_table(), (name, url)
+            except Exception as e:
+                last = e
+                print(f"[warn] {name} 失敗（{k + 1}/{tries}）: {str(e)[:160]}", file=sys.stderr)
+                time.sleep(15 * (k + 1))
     sys.exit(f"全 TAP サービスで失敗: {last}")
+
+
+def run_in(template, ids, chunk=150, tries=4):
+    """アップロード付きの問い合わせは公開日の ARI で 502 になったので、ID を IN 句で少しずつ渡す。"""
+    from astropy.table import vstack
+    parts, used = [], None
+    ids = [int(x) for x in ids]
+    import hashlib
+    cdir = Path("data/_dr4_query_cache"); cdir.mkdir(parents=True, exist_ok=True)
+    for i in range(0, len(ids), chunk):
+        q = template.format(ids=",".join(map(str, ids[i:i + chunk])))
+        cp = cdir / (hashlib.sha1(q.encode()).hexdigest()[:16] + ".ecsv")   # 途中で止まっても、済んだ塊は取り直さない
+        if cp.exists():
+            t, used = Table.read(cp, format="ascii.ecsv"), ("cache", str(cp))
+        else:
+            t, used = run(q, tries=tries)
+            t.meta = {}
+            t.write(cp, format="ascii.ecsv", overwrite=True)
+        if len(t):
+            parts.append(t)
+        print(f"  {min(i + chunk, len(ids))}/{len(ids)}", file=sys.stderr, flush=True)
+    return (vstack(parts) if parts else Table()), used
 
 
 if args.probe:
@@ -91,8 +117,11 @@ up = Table({"source_id": np.asarray(members[meta_in["source_col"]], dtype="int64
 
 if args.xmatch_table.lower() != "none":
     # 対応表で DR3 → DR4。1 対多になりうるので、角距離などがあれば後で一番近いものを選ぶ
-    q_x = f"""SELECT m.source_id AS dr3_source_id, x.{args.xmatch_dr4_col} AS dr4_source_id, x.*
-FROM tap_upload.members AS m JOIN {S}.{args.xmatch_table} AS x ON x.{args.xmatch_dr3_col} = m.source_id"""
+    # DR4 の dr3_neighbourhood の列（2026-12-02 確認）: dr3_source_id, source_id, angular_distance,
+    # magnitude_difference, proper_motion_propagation, probable_match
+    q_x = f"""SELECT x.{args.xmatch_dr3_col} AS dr3_source_id, x.{args.xmatch_dr4_col} AS dr4_source_id,
+  x.angular_distance, x.magnitude_difference, x.probable_match
+FROM {S}.{args.xmatch_table} AS x WHERE x.{args.xmatch_dr3_col} IN ({{ids}})"""
 else:
     # 位置で照合: DR3 の位置を固有運動で DR4 の元期へ動かしてから円で探す（DR4 の元期は ref_epoch 列から取る）
     q_x = f"""SELECT m.source_id AS dr3_source_id, g4.source_id AS dr4_source_id,
@@ -102,31 +131,69 @@ else:
 FROM tap_upload.members AS m
 JOIN gaiadr3.gaia_source AS g3 ON g3.source_id = m.source_id
 JOIN {S}.gaia_source AS g4 ON 1 = CONTAINS(POINT('ICRS', g4.ra, g4.dec), CIRCLE('ICRS', g3.ra, g3.dec, {args.radius_arcsec / 3600 * 3}))"""
-xm, used = run(q_x, {"members": up})
-# 一番近い（または最初の）対応を 1 つだけ残す
+xm, used = (run_in(q_x, up["source_id"]) if args.xmatch_table.lower() != "none" else run(q_x, {"members": up}))
+# DR3 の 1 星に DR4 の候補が複数あれば、probable_match の印があるものを優先し、次に角距離が小さいものを 1 つ選ぶ
 key = "sep_arcsec" if "sep_arcsec" in xm.colnames else ("angular_distance" if "angular_distance" in xm.colnames else None)
-best = {}
+has_pm = "probable_match" in xm.colnames
+best, ncand = {}, {}
 for r in xm:
     k = int(r["dr3_source_id"]); v = float(r[key]) if key else 0.0
+    if key == "angular_distance":
+        v /= 1000.0  # dr3_neighbourhood の angular_distance は mas（2026-12-03 に ARI の TAP_SCHEMA で確認）。秒角に直す
     if key == "sep_arcsec" and v > args.radius_arcsec:
         continue
-    if k not in best or v < best[k][1]:
-        best[k] = (int(r["dr4_source_id"]), v)
-pairs = Table({"dr3_source_id": np.array(list(best), "int64"), "dr4_source_id": np.array([b[0] for b in best.values()], "int64")})
+    pm = bool(r["probable_match"]) if has_pm and not np.ma.is_masked(r["probable_match"]) else False
+    ncand[k] = ncand.get(k, 0) + 1
+    rank = (0 if pm else 1, v)
+    if k not in best or rank < best[k][1]:
+        best[k] = (int(r["dr4_source_id"]), rank)
+ks = list(best)
+pairs = Table({"dr3_source_id": np.array(ks, "int64"), "dr4_source_id": np.array([best[k][0] for k in ks], "int64"),
+               "xmatch_dist_arcsec": np.array([best[k][1][1] for k in ks], float),
+               "xmatch_probable": np.array([best[k][1][0] == 0 for k in ks]),
+               "xmatch_n_candidates": np.array([ncand[k] for k in ks], "int32")})
 
-q_v = f"""SELECT p.dr3_source_id, p.dr4_source_id, g.phot_g_mean_mag, g.phot_variable_flag,
-       c.{args.class_col} AS dr4_class, s.*
-FROM tap_upload.pairs AS p
-JOIN {S}.gaia_source AS g ON g.source_id = p.dr4_source_id
-LEFT JOIN {S}.{args.vari_class} AS c ON c.source_id = p.dr4_source_id
-LEFT JOIN {S}.{args.vari_summary} AS s ON s.source_id = p.dr4_source_id"""
-res, used2 = run(q_v, {"pairs": pairs})
-
+# 分類器は複数あり（classifier_name ごとに 1 行）、1 対多になるので別に取って横に並べる
+# 公開日の ARI では gaia_source と vari_summary の結合が 502 で通らなかったので、別々に小さく取って手元でつなぐ
+q_v = f"""SELECT g.source_id AS dr4_source_id, g.phot_g_mean_mag, g.bp_rp, g.phot_variable_flag,
+       g.phot_variable_best_class, g.phot_variable_score
+FROM {S}.gaia_source AS g WHERE g.source_id IN ({{ids}})"""
+res, used2 = run_in(q_v, pairs["dr4_source_id"], chunk=50)
+q_s = f"""SELECT s.source_id AS dr4_source_id, s.num_selected_g_fov, s.in_vari_classifier_result
+FROM {S}.{args.vari_summary} AS s WHERE s.source_id IN ({{ids}})"""
+optional_failed = []
+def run_optional(q, chunk):
+    """変光の要約と分類器の結果は、主な判定（gaia_source の phot_variable_flag）の補足。通らなければ空にして先へ進み、meta に残す。"""
+    try:
+        return run_in(q, pairs["dr4_source_id"], chunk=chunk, tries=6)[0]
+    except SystemExit as e:
+        optional_failed.append(q.split("FROM")[1].split()[0])
+        print(f"[warn] 補足の問い合わせを諦めた: {e}", file=sys.stderr)
+        return Table()
+summ = run_optional(q_s, 25)
+q_c = f"""SELECT c.source_id AS dr4_source_id, c.classifier_name, c.{args.class_col} AS best_class,
+       c.classifier_best_class_prob AS best_prob
+FROM {S}.{args.vari_class} AS c WHERE c.source_id IN ({{ids}})"""
+cls = run_optional(q_c, 25)
+import pandas as pd
+df = pairs.to_pandas().merge(res.to_pandas(), on="dr4_source_id", how="left")
+if len(summ):
+    df = df.merge(summ.to_pandas(), on="dr4_source_id", how="left")
+if len(cls):
+    c = cls.to_pandas().merge(pairs.to_pandas()[["dr3_source_id", "dr4_source_id"]], on="dr4_source_id")
+    for col in ("classifier_name", "best_class"):
+        c[col] = c[col].astype(str).str.strip()
+    wide = c.pivot_table(index="dr3_source_id", columns="classifier_name", values=["best_class", "best_prob"], aggfunc="first")
+    wide.columns = [f"{a}_{b}" for a, b in wide.columns]
+    df = df.merge(wide, left_on="dr3_source_id", right_index=True, how="left")
+missing = sorted(set(int(x) for x in up["source_id"]) - set(ks))
 out = Path("results") / (path.stem + "_dr4vari.csv")
-res.write(out, format="csv", overwrite=True)
-flag = [str(x) for x in res["phot_variable_flag"]]
+df.to_csv(out, index=False)
+flag = [str(x).strip() for x in df["phot_variable_flag"]]
 meta = {"input": str(path).replace("\\", "/"), "schema": S, "tap_service": used2[0],
-        "xmatch": args.xmatch_table, "query_xmatch": q_x.strip(), "query_vari": q_v.strip(),
+        "xmatch": args.xmatch_table, "query_xmatch": q_x.strip(), "query_vari": q_v.strip(), "query_summary": q_s.strip(), "query_class": q_c.strip(),
+        "classifiers": sorted(set(str(x).strip() for x in cls["classifier_name"])) if len(cls) else [],
+        "missing_dr3_source_ids": missing, "optional_queries_failed": optional_failed, "n_multi_candidates": int(sum(1 for k in ks if ncand[k] > 1)),
         "n_uploaded": len(up), "n_paired": len(pairs), "n_unpaired": len(up) - len(pairs),
         "n_phot_variable_flag_VARIABLE": flag.count("VARIABLE"),
         "fetched_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")}

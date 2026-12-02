@@ -1,0 +1,16 @@
+{
+ "script": "07_gaia_epoch_fit.py",
+ "run_utc": "2026-12-02T17:12:28+00:00",
+ "source": "data/gaia_epoch_dr4",
+ "n_targets_attributed": 43,
+ "n_with_epochs": 43,
+ "n_skipped_no_epochs": 0,
+ "n_freqs": 156,
+ "n_freqs_p_random_lt_0.01": 5,
+ "n_random": 500,
+ "random_freq_range": [
+  0.4,
+  25
+ ],
+ "seed": 463
+}

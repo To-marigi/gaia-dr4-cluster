@@ -46,6 +46,8 @@ ap.add_argument("--epoch-dir", default=None)
 ap.add_argument("--tag", default="")
 ap.add_argument("--ids", nargs="*", type=int, default=None)
 ap.add_argument("--n-random", type=int, default=500)
+ap.add_argument("--local-df", type=float, default=0.0,
+                help="0 なら TESS の周波数そのもの。>0 なら ±local-df c/d の範囲で振幅が最大の周波数を取る（無作為な周波数も同じ扱い）")
 args = ap.parse_args()
 cl = args.cluster
 rng = np.random.default_rng(463)
@@ -85,6 +87,9 @@ def load_dir(sid):
     if not p.exists():
         return None
     df = pd.read_csv(p)
+    for c in ("time", "flux", "flux_error"):
+        if c in df:
+            df[c] = pd.to_numeric(df[c], errors="coerce")
     df = df[np.isfinite(df.time) & np.isfinite(df.flux)]
     return pd.DataFrame({"t": df.time, "f": df.flux, "e": df.get("flux_error", pd.Series(np.ones(len(df)))),
                          "noisy": 0}).reset_index(drop=True), len(df)
@@ -111,6 +116,31 @@ def fit(t, y, w, fs):
     return amps, errs, coef
 
 
+def amp_many(t, y, w, freqs, chunk=4000):
+    """1 周波数ずつの重みつき最小二乗（定数 + sin + cos）の振幅を、多数の周波数でまとめて計算する。"""
+    out = np.empty(len(freqs))
+    W, Y = w.sum(), (w * y).sum()
+    for i in range(0, len(freqs), chunk):
+        ph = 2 * np.pi * np.outer(freqs[i:i + chunk], t)
+        S, C = np.sin(ph), np.cos(ph)
+        Sw, Cw = S * w, C * w
+        M = np.empty((len(ph), 3, 3)); b = np.empty((len(ph), 3))
+        M[:, 0, 0] = W; M[:, 0, 1] = M[:, 1, 0] = Sw.sum(1); M[:, 0, 2] = M[:, 2, 0] = Cw.sum(1)
+        M[:, 1, 1] = (Sw * S).sum(1); M[:, 2, 2] = (Cw * C).sum(1); M[:, 1, 2] = M[:, 2, 1] = (Sw * C).sum(1)
+        b[:, 0] = Y; b[:, 1] = Sw @ y; b[:, 2] = Cw @ y
+        x = np.linalg.solve(M, b[..., None])[..., 0]
+        out[i:i + chunk] = np.hypot(x[:, 1], x[:, 2])
+    return out
+
+
+def local_best(t, y, w, f0, df, step=5e-5):
+    """f0 ± df の格子で振幅が最大の周波数と振幅。"""
+    g = np.arange(f0 - df, f0 + df + step / 2, step)
+    a = amp_many(t, y, w, g)
+    k = int(np.argmax(a))
+    return g[k], a[k]
+
+
 rows, skipped = [], []
 for _, s in targets.iterrows():
     sid = int(s.source_id)
@@ -127,13 +157,18 @@ for _, s in targets.iterrows():
     fs = fs_tab.freq.to_list()
     sim_amps, _, _ = fit(t, y, w, fs[:N_SIM])
     # 偶然に出る振幅の分布（1 周波数ずつ、無作為な周波数で）
-    rand = np.array([fit(t, y, w, [f])[0][0] for f in rng.uniform(0.4, 25, args.n_random)])
+    rcen = rng.uniform(0.4, 25, args.n_random)
+    if args.local_df > 0:
+        rand = np.array([local_best(t, y, w, f, args.local_df)[1] for f in rcen])
+    else:
+        rand = np.array([fit(t, y, w, [f])[0][0] for f in rcen])
     for k, (f, (_, r)) in enumerate(zip(fs, fs_tab.iterrows())):
-        (A,), (eA,), c1 = fit(t, y, w, [f])  # 1 周波数ずつ（無作為分布と同じ条件）
+        f_used = local_best(t, y, w, f, args.local_df)[0] if args.local_df > 0 else f
+        (A,), (eA,), c1 = fit(t, y, w, [f_used])  # 1 周波数ずつ（無作為分布と同じ条件）
         if k == 0:
             coef = c1
         rows.append({"source_id": sid, "Gmag": round(float(s.Gmag), 3), "dr3_flag": s.dr3_flag, "n_epochs": len(d),
-                     "n_epochs_raw": n_all, "n_noisy": int(np.nansum(d.noisy)), "freq": f,
+                     "n_epochs_raw": n_all, "n_noisy": int(np.nansum(d.noisy)), "freq": f, "freq_used": round(float(f_used), 6),
                      "tess_amp_ppt": r.amp_ppt_median, "gaia_amp_ppt": round(A, 3), "gaia_amp_err_ppt": round(eA, 3),
                      "gaia_snr": round(A / eA, 2) if eA > 0 else None,
                      "gaia_amp_sim_ppt": round(sim_amps[k], 3) if k < N_SIM else None,
@@ -142,7 +177,7 @@ for _, s in targets.iterrows():
                      "amp_ratio_gaia_tess": round(A / r.amp_ppt_median, 2),
                      "rms_ppt": round(float(np.std(y)), 3)})
     # 図: 一番強い TESS の周波数で畳む
-    f0 = fs[0]
+    f0 = rows[-len(fs)]["freq_used"]
     ph = (t * f0) % 1
     fig, ax = plt.subplots(figsize=(6, 3.6))
     ax.errorbar(np.r_[ph, ph + 1], np.r_[y, y], yerr=np.r_[1 / np.sqrt(w), 1 / np.sqrt(w)], fmt=".", ms=4, alpha=0.6, lw=0.5)
@@ -161,7 +196,7 @@ meta = {"script": "07_gaia_epoch_fit.py", "run_utc": datetime.datetime.now(datet
         "source": args.epoch_dir or "VizieR I/355/epphot (vizier.cfa.harvard.edu)", "n_targets_attributed": len(targets),
         "n_with_epochs": int(out.source_id.nunique()) if len(out) else 0, "n_skipped_no_epochs": len(skipped),
         "n_freqs": len(out), "n_freqs_p_random_lt_0.01": int((out.p_random < 0.01).sum()) if len(out) else 0,
-        "n_random": args.n_random, "random_freq_range": [0.4, 25], "seed": 463}
+        "n_random": args.n_random, "random_freq_range": [0.4, 25], "seed": 463, "local_df": args.local_df}
 Path(str(dst).replace(".csv", ".meta.json")).write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
 print(json.dumps(meta, ensure_ascii=False))
 pd.set_option("display.width", 220)

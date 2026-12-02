@@ -1,0 +1,145 @@
+{
+ "script": "02c_dr4_vs_ledger.py",
+ "run_utc": "2026-12-02T18:07:49+00:00",
+ "n_ledger": 246,
+ "dr3_vs_dr4": {
+  "DR3_VAR->DR4_VAR": 53,
+  "DR3_VAR->DR4_not": 2,
+  "DR3_NA->DR4_VAR": 42,
+  "DR3_NA->DR4_not": 149
+ },
+ "by_final_class": {
+  "ambiguous": {
+   "n": 14,
+   "dr4_VARIABLE": 3,
+   "dr4_POSSIBLE": 2,
+   "dr4_NON_VARIABLE": 9,
+   "dr4_NOT_AVAILABLE": 0,
+   "dr4_NO_MATCH": 0
+  },
+  "attributed": {
+   "n": 43,
+   "dr4_VARIABLE": 10,
+   "dr4_POSSIBLE": 5,
+   "dr4_NON_VARIABLE": 28,
+   "dr4_NOT_AVAILABLE": 0,
+   "dr4_NO_MATCH": 0
+  },
+  "contaminated": {
+   "n": 20,
+   "dr4_VARIABLE": 3,
+   "dr4_POSSIBLE": 0,
+   "dr4_NON_VARIABLE": 17,
+   "dr4_NOT_AVAILABLE": 0,
+   "dr4_NO_MATCH": 0
+  },
+  "low_conf_below_0.5": {
+   "n": 5,
+   "dr4_VARIABLE": 1,
+   "dr4_POSSIBLE": 0,
+   "dr4_NON_VARIABLE": 4,
+   "dr4_NOT_AVAILABLE": 0,
+   "dr4_NO_MATCH": 0
+  },
+  "no_detection": {
+   "n": 80,
+   "dr4_VARIABLE": 5,
+   "dr4_POSSIBLE": 6,
+   "dr4_NON_VARIABLE": 69,
+   "dr4_NOT_AVAILABLE": 0,
+   "dr4_NO_MATCH": 0
+  },
+  "no_qlp": {
+   "n": 84,
+   "dr4_VARIABLE": 73,
+   "dr4_POSSIBLE": 3,
+   "dr4_NON_VARIABLE": 8,
+   "dr4_NOT_AVAILABLE": 0,
+   "dr4_NO_MATCH": 0
+  }
+ },
+ "attributed_dr3_NA_38": {
+  "n": 38,
+  "dr4_VARIABLE": 6,
+  "dr4_POSSIBLE": 4,
+  "dr4_NON_VARIABLE": 28,
+  "dr4_NOT_AVAILABLE": 0,
+  "dr4_NO_MATCH": 0
+ },
+ "attributed_dr3_VAR_5": {
+  "n": 5,
+  "dr4_VARIABLE": 4,
+  "dr4_POSSIBLE": 1,
+  "dr4_NON_VARIABLE": 0,
+  "dr4_NOT_AVAILABLE": 0,
+  "dr4_NO_MATCH": 0
+ },
+ "vsx_tiers": {
+  "A": {
+   "n": 4,
+   "dr4_VARIABLE": 4,
+   "dr4_POSSIBLE": 0,
+   "dr4_NON_VARIABLE": 0,
+   "dr4_NOT_AVAILABLE": 0,
+   "dr4_NO_MATCH": 0
+  },
+  "B": {
+   "n": 8,
+   "dr4_VARIABLE": 0,
+   "dr4_POSSIBLE": 2,
+   "dr4_NON_VARIABLE": 6,
+   "dr4_NOT_AVAILABLE": 0,
+   "dr4_NO_MATCH": 0
+  },
+  "C": {
+   "n": 26,
+   "dr4_VARIABLE": 2,
+   "dr4_POSSIBLE": 2,
+   "dr4_NON_VARIABLE": 22,
+   "dr4_NOT_AVAILABLE": 0,
+   "dr4_NO_MATCH": 0
+  }
+ },
+ "dr4_best_class_counts": {
+  "SOLARLIKE": 74,
+  "": 20,
+  "S": 1
+ },
+ "dr4_flag_counts_ledger": {
+  "NON_VARIABLE": 135,
+  "VARIABLE": 95,
+  "POSSIBLE": 16
+ },
+ "dr4_flag_x_class": {
+  "ambiguous": {
+   "NON_VARIABLE": 9,
+   "POSSIBLE": 2,
+   "VARIABLE": 3
+  },
+  "attributed": {
+   "NON_VARIABLE": 28,
+   "POSSIBLE": 5,
+   "VARIABLE": 10
+  },
+  "contaminated": {
+   "NON_VARIABLE": 17,
+   "POSSIBLE": 0,
+   "VARIABLE": 3
+  },
+  "low_conf_below_0.5": {
+   "NON_VARIABLE": 4,
+   "POSSIBLE": 0,
+   "VARIABLE": 1
+  },
+  "no_detection": {
+   "NON_VARIABLE": 69,
+   "POSSIBLE": 6,
+   "VARIABLE": 5
+  },
+  "no_qlp": {
+   "NON_VARIABLE": 8,
+   "POSSIBLE": 3,
+   "VARIABLE": 73
+  }
+ }
+}
