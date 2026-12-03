@@ -1,0 +1,17 @@
+{
+ "script": "07c_single_star_dr4.py",
+ "run_utc": "2026-12-03T11:01:56+00:00",
+ "local_df": 0.005,
+ "step": 5e-05,
+ "n_random": 500,
+ "random_range": [
+  0.4,
+  25
+ ],
+ "random_range_low": [
+  0.1,
+  1.0
+ ],
+ "seed": 463,
+ "rms_ppt": 0.999
+}
