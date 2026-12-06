@@ -1,0 +1,22 @@
+{
+  "input": "data/NGC_2287_members_p0.0.csv",
+  "schema": "gaiadr4",
+  "tap_service": "ARI",
+  "xmatch": "dr3_neighbourhood",
+  "query_xmatch": "SELECT x.dr3_source_id AS dr3_source_id, x.source_id AS dr4_source_id,\n  x.angular_distance, x.magnitude_difference, x.probable_match\nFROM gaiadr4.dr3_neighbourhood AS x WHERE x.dr3_source_id IN ({ids})",
+  "query_vari": "SELECT g.source_id AS dr4_source_id, g.phot_g_mean_mag, g.bp_rp, g.phot_variable_flag,\n       g.phot_variable_best_class, g.phot_variable_score\nFROM gaiadr4.gaia_source AS g WHERE g.source_id IN ({ids})",
+  "query_summary": "SELECT s.source_id AS dr4_source_id, s.num_selected_g_fov, s.in_vari_classifier_result\nFROM gaiadr4.vari_summary AS s WHERE s.source_id IN ({ids})",
+  "query_class": "SELECT c.source_id AS dr4_source_id, c.classifier_name, c.classifier_best_class_name AS best_class,\n       c.classifier_best_class_prob AS best_prob\nFROM gaiadr4.vari_classifier_result AS c WHERE c.source_id IN ({ids})",
+  "classifiers": [],
+  "missing_dr3_source_ids": [],
+  "optional_queries_failed": [
+    "gaiadr4.vari_summary",
+    "gaiadr4.vari_classifier_result"
+  ],
+  "n_multi_candidates": 79,
+  "n_uploaded": 948,
+  "n_paired": 948,
+  "n_unpaired": 0,
+  "n_phot_variable_flag_VARIABLE": 690,
+  "fetched_utc": "2026-12-06T08:52:24+00:00"
+}

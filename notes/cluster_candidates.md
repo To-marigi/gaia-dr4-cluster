@@ -143,3 +143,13 @@ ADS はブロックされたままなので、代わりに **SIMBAD の文献一
 
 ## ADS の確認（2026-11-29、ユーザーが SciX で実施）
 `abs:"Collinder 463"` 3 件、`title:"Collinder 463"` 2 件（計 3 本：Semionov 2020、Townsend 1975、Noormohammadi et al. 2024）。どれも変光星の調査ではない。詳細は notes/Collinder_463_known_variables.md の「ADS の最終確認」。本文検索 `full:"Collinder 463"` は 13 件、変光星の調査は 0 件（どれも大きなカタログの 1 行）。ADS の確認は完了。
+
+## 2 つ目の星団：NGC 2287（M41）の下準備（2026-12-06）
+- 01：HR23 の所属星 948（p≥0.5 で 598、星団選びの表と一致）。`data/NGC_2287_members_p0.0.csv`（p0.5 版は取り直しで取得時刻だけ更新）。
+- 02（DR3、ESA の TAP が今回は通った）：948 星中 VARIABLE 382（SOLAR_LIKE 285、RS 42、DSCT|GDOR|SXPHE 8）。
+- 02b（DR4、ARI）：948 星中 VARIABLE 690、NON_VARIABLE 183、POSSIBLE 74、NOT_AVAILABLE 1。補足の表（vari_summary、classifier）はまた ARI の 502 で取れなかった。
+- TESS で測る範囲（p≥0.5 かつ G≤15.5）の 325 星：DR3 は VARIABLE 138（SOLAR_LIKE 122）／判定なし 187。DR4 は VARIABLE 203／POSSIBLE 50／NON_VARIABLE 72。DR4 の VARIABLE の G の中央値は 14.3、NON_VARIABLE は 12.1。
+- Collinder 463 との違い：DR3 の時点で TESS の範囲の星の 42% が VARIABLE（Collinder 463 は 22%）で、ほとんどが SOLAR_LIKE。若い星団（約 2 億年）なので、自転の速い太陽型の星の斑点の変光を Gaia がすでに大量に拾っているとみる（推測）。「Gaia が判定しなかった星に TESS で変光を見つける」余地は Collinder 463 より小さく、主役は A〜F 型の脈動（Gaia の判定は DSCT が数星だけ）と、DR4 NON_VARIABLE の 72 星になりそう。
+- 本番に入る前に残っていること：
+  - 文献：Web 検索では M41 の測光による変光星の全件調査は見つからなかった（2026-12-06）が、Web 検索は ADS の代わりにならない。Collinder 463 と同じく、ユーザーが SciX/ADS で題名・抄録（と本文）を確かめてから 04f に進む。
+  - CDIPS（Bouma 2019）の光度曲線があることは前から分かっている。光度曲線の提供であって変光星の全件調査ではないので、競合にはならないとみる（推測）。
