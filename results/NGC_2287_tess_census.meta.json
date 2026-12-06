@@ -1,0 +1,27 @@
+{
+  "cluster": "NGC_2287",
+  "pmin": 0.5,
+  "gmax": 15.5,
+  "n_selected": 325,
+  "status_counts": {
+    "ok": 202,
+    "no_qlp": 117,
+    "no_qlp_for_target": 6
+  },
+  "n_with_robust_freq": 13,
+  "n_robust_freqs_total": 40,
+  "method": {
+    "data": "TESS QLP sap_flux, quality==0",
+    "highpass": "3.0 d moving median per orbit (signals with P >~2.5 d suppressed)",
+    "freq_range_c/d": [
+      0.4,
+      "min(0.98*Nyquist, 100.0)"
+    ],
+    "snr_stop": 4.0,
+    "min_groups": 3,
+    "match_tol": "1.5/median(T_group)",
+    "fit": "linear least squares at fixed peak frequencies"
+  },
+  "common_frequencies_suspect_systematic": [],
+  "run_utc": "2026-12-06T12:21:25+00:00"
+}
