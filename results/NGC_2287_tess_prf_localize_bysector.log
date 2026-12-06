@@ -1,0 +1,82 @@
+23:29:10 NGC_2287: census-tag='_bysector' auto-tag='_bysector' セクター [33, 87, 108, 109, 110]
+23:29:10 NGC_2287: 像の当てはめによる帰属 46 星、済み 0、これから 46（3 並列）
+23:32:10 [1/46] 2927046364291811200 ok セクター 4 0.605:own(p=1.0,Δχ²=209) 
+23:32:14 [2/46] 2927097422858652032 ok セクター 4  
+23:32:19 [3/46] 2927203663170613376 ok セクター 4 0.705:contaminated(p=1.0,Δχ²=129,源=2927203663170612096) 
+23:35:32 [4/46] 2927218953254107520 ok セクター 4  
+23:35:35 [5/46] 2927213009020500096 ok セクター 4 4.018:ambiguous(p=0.9905,Δχ²=23,源=2927212905940043392) 
+23:35:48 [6/46] 2927199093325439488 ok セクター 5 1.578:own(p=1.0,Δχ²=1446) 2.289:own(p=1.0,Δχ²=233) 2.615:ambiguous(p=1.0,Δχ²=2302) 
+23:39:31 [7/46] 2927238125988275072 ok セクター 5 3.617:contaminated(p=1.0,Δχ²=939,源=2927238125987806720) 3.804:contaminated(p=1.0,Δχ²=577,源=2927238125987806720) 5.680:contaminated(p=1.0,Δχ²=1021,源=2927238125987806720) 
+23:39:33 [8/46] 2927237610591765760 ok セクター 5 0.919:contaminated(p=1.0,Δχ²=364,源=2927237610591759616) 1.836:contaminated(p=1.0,Δχ²=4534,源=2927237610591759616) 
+23:40:17 [9/46] 2927238332146235008 ok セクター 5 5.681:contaminated(p=1.0,Δχ²=1066,源=2927238125987806720) 22.873:ambiguous(p=1.0,Δχ²=2994) 
+23:40:23 [10/46] 2927235583367276288 error セクター 0  DALServiceError: 503 Server Error: 503 for url: https://gea.esac.esa.int/tap-server/tap/sync
+23:42:40 [11/46] 2927235686446477568 ok セクター 5 20.860:own(p=1.0,Δχ²=422) 22.343:own(p=1.0,Δχ²=368) 
+23:44:05 [12/46] 2927232903307706368 ok セクター 5 13.907:contaminated(p=1.0,Δχ²=484,源=2927233659221946368) 15.319:contaminated(p=1.0,Δχ²=2123,源=2927233659221946368) 23.173:contaminated(p=1.0,Δχ²=2449,源=2927233659221946368) 
+23:44:08 [13/46] 2927227233950920832 ok セクター 5 15.482:ambiguous(p=1.0,Δχ²=3556) 17.931:ambiguous(p=1.0,Δχ²=4148) 21.674:own(p=1.0,Δχ²=845) 
+23:46:33 [14/46] 2926846871645962752 ok セクター 3 1.710:own(p=1.0,Δχ²=157) 5.201:own(p=1.0,Δχ²=323) 22.150:own(p=1.0,Δχ²=211) 
+23:47:18 [15/46] 2926974827315080320 error セクター 0  HTTPError: 502 Server Error: Bad Gateway for url: https://mastresolver.stsci.edu/Santa-war/query?outputFormat=json&resolveAll=False&name=102.03715623818997+-20.798290102374793
+23:51:12 [16/46] 2926826977358298880 ok セクター 2  
+23:52:39 [17/46] 2926951565771377792 ok セクター 5 3.877:own(p=1.0,Δχ²=322) 15.571:ambiguous(p=1.0,Δχ²=3935) 16.258:own(p=1.0,Δχ²=2770) 
+23:53:02 [18/46] 2926992999312878976 ok セクター 4 1.197:own(p=1.0,Δχ²=74) 
+23:55:44 [19/46] 2926992007184612224 ok セクター 5  
+23:56:16 [20/46] 2926916999871967872 error セクター 0  DALServiceError: 503 Server Error: 503 for url: https://gea.esac.esa.int/tap-server/tap/sync
+23:56:22 [21/46] 2926912361307334528 error セクター 0  DALServiceError: 503 Server Error: 503 for url: https://gea.esac.esa.int/tap-server/tap/sync
+23:58:02 [22/46] 2926916140878487936 ok セクター 5 0.557:contaminated(p=1.0,Δχ²=318,源=2926916072159009920) 
+23:59:36 [23/46] 2926916175231589888 ok セクター 5 13.386:own(p=1.0,Δχ²=730) 
+00:01:12 [24/46] 2926939814740938752 error セクター 0  ValueError: cannot reshape array of size 0 into shape (0,newaxis)
+00:01:18 [25/46] 2926935549830343680 error セクター 0  DALServiceError: 503 Server Error: 503 for url: https://gea.esac.esa.int/tap-server/tap/sync
+00:02:43 [26/46] 2926912533106020096 error セクター 0  ValueError: cannot reshape array of size 0 into shape (0,newaxis)
+00:02:48 [27/46] 2926912464386544768 error セクター 0  DALServiceError: 503 Server Error: 503 for url: https://gea.esac.esa.int/tap-server/tap/sync
+00:02:54 [28/46] 2927020010371319168 error セクター 0  DALServiceError: 503 Server Error: 503 for url: https://gea.esac.esa.int/tap-server/tap/sync
+00:03:05 [29/46] 2926942357361538048 ok セクター 5 2.722:ambiguous(p=0.9506,Δχ²=8,源=2926942288642064768) 
+00:06:20 [30/46] 2927002723118812928 ok セクター 5 1.577:contaminated(p=1.0,Δχ²=268,源=2927014856410562176) 
+00:06:34 [31/46] 2927011214278501632 ok セクター 5 0.872:own(p=1.0,Δχ²=103) 
+00:06:40 [32/46] 2927006713152791680 error セクター 0  DALServiceError: 503 Server Error: 503 for url: https://gea.esac.esa.int/tap-server/tap/sync
+00:06:45 [33/46] 2927006678793065088 error セクター 0  DALServiceError: 503 Server Error: 503 for url: https://gea.esac.esa.int/tap-server/tap/sync
+00:06:54 [34/46] 2926994824683234944 ok セクター 5 15.073:own(p=1.0,Δχ²=446) 21.407:own(p=1.0,Δχ²=781) 
+00:07:00 [35/46] 2927007400347496448 error セクター 0  DALServiceError: 503 Server Error: 503 for url: https://gea.esac.esa.int/tap-server/tap/sync
+00:09:53 [36/46] 2926997745260839296 ok セクター 5 3.096:contaminated(p=1.0,Δχ²=3857,源=2926998501175081344) 6.195:ambiguous(p=1.0,Δχ²=3585,源=2926998501175081344) 12.390:ambiguous(p=1.0,Δχ²=8196,源=2926998501175081344) 
+00:10:08 [37/46] 2927001902789166208 ok セクター 5 0.517:ambiguous(p=0.9843,Δχ²=46) 0.575:ambiguous(p=1.0,Δχ²=157,源=2927001902789165952) 1.158:ambiguous(p=1.0,Δχ²=232,源=2927001902789165952) 
+00:10:10 [38/46] 2927010252205847424 ok セクター 5  
+00:11:03 [39/46] 2927010458364244352 error セクター 0  DALServiceError: 503 Server Error: 503 for url: https://gea.esac.esa.int/tap-server/tap/sync
+00:13:33 [40/46] 2927009393212237440 ok セクター 5 1.403:ambiguous(p=1.0,Δχ²=2775,源=2927008740377202304) 
+00:14:00 [41/46] 2927008083238006144 error セクター 0  DALServiceError: 503 Server Error: 503 for url: https://gea.esac.esa.int/tap-server/tap/sync
+00:14:07 [42/46] 2927009255773305856 ok セクター 5  
+00:14:23 [43/46] 2926995030833789056 ok セクター 5 0.844:contaminated(p=1.0,Δχ²=1243,源=2926995340079275648) 
+00:17:38 [44/46] 2927007915743536640 ok セクター 5 2.588:ambiguous(p=0.9992,Δχ²=850) 4.835:ambiguous(p=0.9999,Δχ²=455) 4.919:ambiguous(p=1.0,Δχ²=3749) 
+00:17:55 [45/46] 2927008671657716352 ok セクター 5 1.403:ambiguous(p=1.0,Δχ²=470,源=2927008740377392384) 2.806:ambiguous(p=1.0,Δχ²=611,源=2927008740377392384) 
+00:18:04 [46/46] 2927008740377199104 ok セクター 5 1.402:ambiguous(p=1.0,Δχ²=3768,源=2927008740377202304) 2.807:ambiguous(p=1.0,Δχ²=4940,源=2927008740377202304) 4.211:contaminated(p=1.0,Δχ²=237,源=2927008740377202304) 
+00:18:04 完了: {'ambiguous': 29, 'attributed': 10, 'contaminated': 7}
+00:18:29 NGC_2287: census-tag='_bysector' auto-tag='_bysector' セクター [33, 87, 108, 109, 110]
+00:18:29 NGC_2287: 像の当てはめによる帰属 46 星、済み 32、これから 14（3 並列）
+00:19:13 [1/14] 2927235583367276288 error セクター 0  DALServiceError: 503 Server Error: 503 for url: https://gea.esac.esa.int/tap-server/tap/sync
+00:22:26 [2/14] 2926916999871967872 ok セクター 5 0.634:own(p=1.0,Δχ²=415) 
+00:22:30 [3/14] 2926974827315080320 ok セクター 5 18.410:contaminated(p=1.0,Δχ²=1024,源=2926974758595603968) 
+00:22:38 [4/14] 2926912361307334528 ok セクター 4 20.484:own(p=1.0,Δχ²=380) 
+00:23:15 [5/14] 2926939814740938752 error セクター 0  DALServiceError: 503 Server Error: 503 for url: https://gea.esac.esa.int/tap-server/tap/sync
+00:26:22 [6/14] 2926912533106020096 ok セクター 4 20.484:contaminated(p=1.0,Δχ²=411,源=2926912361307334528) 
+00:26:36 [7/14] 2926935549830343680 ok セクター 4 3.048:own(p=1.0,Δχ²=207) 
+00:26:57 [8/14] 2926912464386544768 ok セクター 4 20.484:contaminated(p=1.0,Δχ²=400,源=2926912361307334528) 
+00:29:10 [9/14] 2927020010371319168 ok セクター 4 0.514:ambiguous(p=0.9945,Δχ²=90) 2.494:ambiguous(p=1.0,Δχ²=2505,源=2927019976011573120) 4.989:contaminated(p=1.0,Δχ²=1866,源=2927019976011573120) 
+00:29:48 [10/14] 2927006713152791680 ok セクター 5 1.439:own(p=1.0,Δχ²=3089) 
+00:30:08 [11/14] 2927006678793065088 ok セクター 5 1.440:contaminated(p=1.0,Δχ²=651,源=2927006713152795264) 
+00:30:16 [12/14] 2927010458364244352 error セクター 0  DALServiceError: 503 Server Error: 503 for url: https://gea.esac.esa.int/tap-server/tap/sync
+00:33:14 [13/14] 2927007400347496448 ok セクター 5 3.896:own(p=1.0,Δχ²=878) 3.991:own(p=1.0,Δχ²=712) 17.439:own(p=1.0,Δχ²=1360) 
+00:33:34 [14/14] 2927008083238006144 ok セクター 5 4.919:ambiguous(p=1.0,Δχ²=111,源=2927008018822891776) 
+00:33:34 完了: {'ambiguous': 20, 'attributed': 15, 'contaminated': 11}
+00:33:44 NGC_2287: census-tag='_bysector' auto-tag='_bysector' セクター [33, 87, 108, 109, 110]
+00:33:44 NGC_2287: 像の当てはめによる帰属 46 星、済み 43、これから 3（3 並列）
+00:33:55 [1/3] 2926939814740938752 error セクター 0  DALServiceError: 503 Server Error: 503 for url: https://gea.esac.esa.int/tap-server/tap/sync
+00:33:55 [2/3] 2927235583367276288 error セクター 0  DALServiceError: 503 Server Error: 503 for url: https://gea.esac.esa.int/tap-server/tap/sync
+00:33:55 [3/3] 2927010458364244352 error セクター 0  DALServiceError: 503 Server Error: 503 for url: https://gea.esac.esa.int/tap-server/tap/sync
+00:33:55 完了: {'ambiguous': 20, 'attributed': 15, 'contaminated': 11}
+00:39:07 NGC_2287: census-tag='_bysector' auto-tag='_bysector' セクター [33, 87, 108, 109, 110]
+00:39:07 NGC_2287: 像の当てはめによる帰属 46 星、済み 43、これから 3（3 並列）
+00:39:18 [1/3] 2927235583367276288 error セクター 0  DALServiceError: 503 Server Error: 503 for url: https://gea.esac.esa.int/tap-server/tap/sync
+00:42:11 [2/3] 2927010458364244352 ok セクター 5 1.376:contaminated(p=1.0,Δχ²=323,源=2927010458364241792) 
+00:42:29 [3/3] 2926939814740938752 ok セクター 4 3.727:ambiguous(p=0.9655,Δχ²=10,源=2926939849100673152) 8.918:ambiguous(p=1.0,Δχ²=67,源=2926939883460417408) 
+00:42:29 完了: {'ambiguous': 19, 'attributed': 15, 'contaminated': 12}
+00:47:30 NGC_2287: census-tag='_bysector' auto-tag='_bysector' セクター [33, 87, 108, 109, 110]
+00:47:30 NGC_2287: 像の当てはめによる帰属 46 星、済み 45、これから 1（3 並列）
+00:50:41 [1/1] 2927235583367276288 ok セクター 5  
+00:50:41 完了: {'ambiguous': 19, 'attributed': 15, 'contaminated': 12}
