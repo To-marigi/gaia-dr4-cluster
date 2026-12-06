@@ -101,7 +101,7 @@ def process_star(sid, freqs, sectors=tuple(SECTORS)):
         secs = [s for s in sectors if s in avail]
         chi = {f: np.zeros(len(cand)) for f in freqs}
         chi0 = {f: 0.0 for f in freqs}
-        used = []
+        used, skipped = [], []
         for sec in secs:
             tpf = None
             for _ in range(3):
@@ -112,6 +112,9 @@ def process_star(sid, freqs, sectors=tuple(SECTORS)):
             if tpf is None:
                 continue
             good = np.isfinite(tpf.flux.value).all(axis=(1, 2)) & (tpf.quality == 0)
+            if good.sum() < 100:  # 使えるフレームがほとんどないセクター（画像の端の欠けなど）は飛ばす（2026-12-07、NGC 2287 で 2 星が落ちたため）
+                skipped.append(sec)
+                continue
             t = tpf.time.value[good]
             cube = tpf.flux.value[good].astype(float)
             px, py = tpf.wcs.all_world2pix(np.array(stars["ra"]), np.array(stars["dec"]), 0)
@@ -139,6 +142,8 @@ def process_star(sid, freqs, sectors=tuple(SECTORS)):
                     den = np.sum(w * P * P)
                     ca, cb = np.sum(w * P * a) / den, np.sum(w * P * b) / den
                     chi[f][j] += float(np.sum(w * ((a - ca * P) ** 2 + (b - cb * P) ** 2)))
+        if not used:
+            return {"source_id": sid, "status": "no_data", "rows": [], "sectors": [], "skipped_sectors": skipped}
         rows = []
         dof = sum(2 * SIZE * SIZE - 2 for _ in used)
         for f in freqs:
@@ -153,7 +158,7 @@ def process_star(sid, freqs, sectors=tuple(SECTORS)):
                              "cand_sep_px": round(float(sep_px[k]), 2), "is_target": int(sids[k]) == sid,
                              "chi2": round(float(c[j]), 1), "prob": round(float(p[j]), 4), "dchi2_signal": round(float(dsig), 1),
                              "chi2_scale": round(float(scale), 2), "n_sectors": len(used)})
-        return {"source_id": sid, "status": "ok", "rows": rows, "sectors": used}
+        return {"source_id": sid, "status": "ok", "rows": rows, "sectors": used, "skipped_sectors": skipped}
     except Exception as e:
         return {"source_id": sid, "status": "error", "rows": [], "sectors": [],
                 "error": f"{type(e).__name__}: {str(e)[:200]}", "traceback": traceback.format_exc()[-500:]}
