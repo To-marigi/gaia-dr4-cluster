@@ -1,0 +1,13 @@
+{
+ "script": "04n_unit_consistency.py",
+ "run_utc": "2026-12-06T12:55:42+00:00",
+ "n_stars_both": 57,
+ "verdict_both_yes": 12,
+ "verdict_both_no": 38,
+ "verdict_consec_only": 1,
+ "verdict_sector_only": 6,
+ "freqs_consec": 38,
+ "freqs_consec_also_in_sector": 33,
+ "freqs_sector": 43,
+ "freqs_sector_also_in_consec": 33
+}

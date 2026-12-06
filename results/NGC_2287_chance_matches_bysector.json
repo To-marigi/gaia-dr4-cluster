@@ -1,0 +1,23 @@
+{
+ "script": "04m_chance_matches.py",
+ "run_utc": "2026-12-06T12:54:59+00:00",
+ "cluster": "NGC_2287",
+ "tag": "_bysector",
+ "group_unit": "sector",
+ "n_stars_with_ge3_groups": 195,
+ "n_iter": 200,
+ "seed": 463,
+ "real_robust_freqs": 157,
+ "real_stars_with_robust": 65,
+ "null_robust_freqs_mean": 0.12,
+ "null_robust_freqs_p95": 1.0,
+ "null_stars_with_robust_frac_mean": 0.0006,
+ "chance_share_of_real": 0.001,
+ "above_0.45": {
+  "real_robust_freqs": 151,
+  "real_stars_with_robust": 61,
+  "null_robust_freqs_mean": 0.06,
+  "null_robust_freqs_p95": 1.0,
+  "chance_share_of_real": 0.0
+ }
+}

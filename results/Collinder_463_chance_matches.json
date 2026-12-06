@@ -1,0 +1,23 @@
+{
+ "script": "04m_chance_matches.py",
+ "run_utc": "2026-12-06T12:54:55+00:00",
+ "cluster": "Collinder_463",
+ "tag": "",
+ "group_unit": "consecutive",
+ "n_stars_with_ge3_groups": 162,
+ "n_iter": 200,
+ "seed": 463,
+ "real_robust_freqs": 249,
+ "real_stars_with_robust": 82,
+ "null_robust_freqs_mean": 0.6,
+ "null_robust_freqs_p95": 2.0,
+ "null_stars_with_robust_frac_mean": 0.0035,
+ "chance_share_of_real": 0.002,
+ "above_0.45": {
+  "real_robust_freqs": 244,
+  "real_stars_with_robust": 80,
+  "null_robust_freqs_mean": 0.36,
+  "null_robust_freqs_p95": 2.0,
+  "chance_share_of_real": 0.001
+ }
+}

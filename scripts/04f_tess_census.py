@@ -3,6 +3,8 @@
   python scripts/04f_tess_census.py Collinder_463                 # p≥0.5 かつ G≤15.5 の全員
   python scripts/04f_tess_census.py Collinder_463 --ids 5343... 5343...   # 指定した星だけ（動作確認用）
   オプション: --pmin 0.5 --gmax 15.5 --workers 6
+            --group-unit consecutive|sector（既定 consecutive。sector はセクター 1 つを 1 組にする。
+              NGC 2287 で、QLP のセクターが少なく連続の組では 3 組に届かない星が多かったため足した。2026-12-06）
 出力（星団名で始まる）:
   results/<cl>_tess_census.csv        … 1 星 1 行（データの有無、再現した周波数の数と上位、検出限界、混み）
   results/<cl>_tess_freqs.csv         … 再現した周波数の全件（星 × 周波数）
@@ -27,7 +29,7 @@
   - 当て直しは周波数を固定した線形最小二乗（04d の非線形当て直しより粗いが、近い 2 周波数で発散しない）。
     周波数の精度は 04d より落ちるので、個別の星を詳しく見るときは 04d を使う。
 """
-import sys, json, datetime, argparse, warnings, traceback
+import os, sys, json, datetime, argparse, warnings, traceback
 from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor, as_completed
 import numpy as np
@@ -38,6 +40,8 @@ SNR_STOP, MAXF, MIN_GROUPS = 4.0, 15, 3
 HP_DAYS = 3.0
 TIC_MAX_ARCSEC = 2.0
 CACHE_DIR = "data/tess_cache"
+# 組の単位。別プロセスにも渡るよう環境変数で持つ（Windows の spawn では main で書き換えた変数は子に届かない）
+GROUP_UNIT = os.environ.get("TESS_GROUP_UNIT", "consecutive")
 
 
 def amp_spectrum(t, y, freq):
@@ -194,7 +198,7 @@ def analyse_bysec(bysec, sid):
         secs = sorted(bysec)
         groups, cur = [], [secs[0]]
         for s in secs[1:]:
-            if s == cur[-1] + 1:
+            if GROUP_UNIT == "consecutive" and s == cur[-1] + 1:
                 cur.append(s)
             else:
                 groups.append(cur); cur = [s]
@@ -237,7 +241,7 @@ def analyse_bysec(bysec, sid):
         n_unstable = sum(d["unstable_amp"] for d in robust)
         stable = [d for d in robust if not d["unstable_amp"]]
         lims = {b: [r["limits_ppt"][b] for r in gres.values() if r["limits_ppt"].get(b) is not None] for b in ("0.4-5", "5-24", "24-max")}
-        info = {"status": "ok", "sectors": "+".join(map(str, secs)), "n_sectors": len(secs),
+        info = {"status": "ok", "group_unit": GROUP_UNIT, "sectors": "+".join(map(str, secs)), "n_sectors": len(secs),
                     "groups": ";".join(gres), "n_groups": len(gres),
                     "n_groups_above_24": sum(1 for r in gres.values() if r["fmax"] > 24),
                     "n_robust": len(stable), "n_robust_unstable_amp": n_unstable,
@@ -259,7 +263,11 @@ def main():
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--ids", nargs="*", type=int)
     ap.add_argument("--tag", default="")
+    ap.add_argument("--group-unit", choices=["consecutive", "sector"], default="consecutive")
     a = ap.parse_args()
+    global GROUP_UNIT
+    GROUP_UNIT = a.group_unit
+    os.environ["TESS_GROUP_UNIT"] = a.group_unit
     cl = a.cluster
     stem = f"results/{cl}_tess_census{a.tag}"
     log_path, cache_path = Path(f"{stem}.log"), Path(f"{stem}_cache.jsonl")
@@ -330,7 +338,7 @@ def main():
             "n_robust_freqs_total": len(fr),
             "method": {"data": "TESS QLP sap_flux, quality==0", "highpass": f"{HP_DAYS} d moving median per orbit (signals with P >~2.5 d suppressed)",
                        "freq_range_c/d": [FMIN, f"min(0.98*Nyquist, {FMAX_CAP})"], "snr_stop": SNR_STOP,
-                       "min_groups": MIN_GROUPS, "match_tol": "1.5/median(T_group)", "fit": "linear least squares at fixed peak frequencies"},
+                       "min_groups": MIN_GROUPS, "group_unit": GROUP_UNIT, "match_tol": "1.5/median(T_group)", "fit": "linear least squares at fixed peak frequencies"},
             "common_frequencies_suspect_systematic": common,
             "run_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")}
     Path(f"{stem}.meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")

@@ -1,0 +1,23 @@
+{
+ "script": "04m_chance_matches.py",
+ "run_utc": "2026-12-06T12:54:56+00:00",
+ "cluster": "NGC_2287",
+ "tag": "",
+ "group_unit": "consecutive",
+ "n_stars_with_ge3_groups": 57,
+ "n_iter": 200,
+ "seed": 463,
+ "real_robust_freqs": 38,
+ "real_stars_with_robust": 13,
+ "null_robust_freqs_mean": 0.01,
+ "null_robust_freqs_p95": 0.0,
+ "null_stars_with_robust_frac_mean": 0.0003,
+ "chance_share_of_real": 0.0,
+ "above_0.45": {
+  "real_robust_freqs": 37,
+  "real_stars_with_robust": 12,
+  "null_robust_freqs_mean": 0.01,
+  "null_robust_freqs_p95": 0.0,
+  "chance_share_of_real": 0.0
+ }
+}

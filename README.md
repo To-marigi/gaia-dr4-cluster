@@ -49,6 +49,8 @@ python scripts/03_literature_xmatch.py results/Collinder_463_members_p0.0_dr3var
 | `04i_census_summary.py` | 最終集計（手作業・04h・04j の判定をまとめる） |
 | `04j_prf_localize.py` | 帰属未定の星を、全セクターの星の像の当てはめで決め直す |
 | `04k_weak_highpass.py` | ハイパスを弱めて、0.5 c/d 未満の信号を 1 星ずつ確かめ直す |
+| `04m_chance_matches.py` | 「3 組以上で再現」が、関係のない星どうしの偶然の一致でどれくらい出るかの見積もり |
+| `04n_unit_consistency.py` | 組の単位（連続したセクター／セクター）を変えたときに判定が一致するかの照合（NGC 2287） |
 | `04l_prf_lowfreq.py` | 0.5 c/d 未満の信号の帰属を 04j と同じ像の当てはめで調べる（1 星ずつ、台帳は書き換えない） |
 
 本番の流れ：
@@ -70,6 +72,7 @@ python scripts/04i_census_summary.py Collinder_463
 | `06_blog_figures.py` | ブログ用の図（CMD、光の混入の振幅マップ）→ `results/blog_figs/` |
 | `07_gaia_epoch_fit.py` | TESS の周波数が Gaia 自身の時系列でも見えるか（DR3 で試作、DR4 で 43 星全部） |
 | `02b_dr4_crossmatch.py` / `02c_dr4_vs_ledger.py` | DR4 の変光の判定を取って、台帳・DR3 と並べる |
+| `06b_blog_figures_dr4.py` | ブログ DR4 編の図 4 枚 → `results/blog_figs/fig3〜6` |
 | `07b_fetch_dr4_epochs.py` | 帰属確認済みの星の DR4 時系列を ESA の DataLink から取る |
 
 ### 6. DR4（2026-12-02 公開、照合済み）
