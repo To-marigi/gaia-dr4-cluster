@@ -69,3 +69,5 @@
 16:54:02 [68/69] 522384644444247680 ok 0.414:ambiguous 
 16:54:04 [69/69] 522377669417134336 ok 4.806:ambiguous 
 16:54:05 完了: {'ambiguous': 36, 'attributed': 27, 'contaminated': 6}、近接の明るい星あり 2
+22:54:15 Collinder_463: 帰属判定 69 星、済み 69、これから 0（3 並列）
+22:54:15 完了: {'ambiguous': 36, 'attributed': 27, 'contaminated': 6}、近接の明るい星あり 2

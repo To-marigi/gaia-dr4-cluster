@@ -1,0 +1,12 @@
+{
+ "script": "05e_vsx_package.py",
+ "run_utc": "2026-12-06T14:13:47+00:00",
+ "tess": "QLP sap_flux, quality==0, per-sector median normalisation, 10 d moving-median high-pass",
+ "freq": "per season (sectors within 2 of each other): grid \u00b10.02 c/d step 1e-5 around 05d top_freq, nonlinear LSQ f+2f; ephemeris from season with smallest freq error; period_scatter_d = std of seasonal periods (seasons with err<1e-3 c/d). All-data fit was tried first and dropped (seasonal freqs differ by >10 sigma).",
+ "amp_definition": "tess_semi_amp = semi-amplitude of fundamental (relative flux, ppt); peak_to_peak = max-min of f+2f model",
+ "mag_range": "G_mean + model extrema converted to mag (TESS-band amplitude applied to G; approximate, may be diluted by neighbours in TESS pixels)",
+ "epoch": "time of model maximum nearest the median time of the reference season, BJD_TDB",
+ "gaia": "DR4 epoch G flux, local search \u00b10.005 c/d around TESS ref freq (step 5e-5), then f+2f weighted LSQ; time BJD(TCB)",
+ "V_est": "Riello et al. 2021 G-V polynomial in BP-RP (not a measured V)",
+ "coords": "Gaia DR3 ep2016.0; J2000 ep2000.0 propagated with pm (no RV term)"
+}

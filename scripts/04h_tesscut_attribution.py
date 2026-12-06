@@ -3,6 +3,13 @@
   python scripts/04h_tesscut_attribution.py Collinder_463                 # tess_class が detected_unchecked / detected_ambiguous の星全員
   python scripts/04h_tesscut_attribution.py Collinder_463 --ids 5343... --tag _test
   オプション: --workers 3 --nfreq 4
+            --census-tag _bysector（04f の出力の tag。NGC 2287 はセクター単位の結果を読む）
+            --sectors 58 78 --sectors-amb 58 59 78 79（使うセクター。既定は Collinder 463 のもの）
+  NGC 2287 では（2026-12-06）: --census-tag _bysector --sectors 33 87 --sectors-amb 33 87 108 110 --tag _bysector
+    セクターの選び方: 6・7 は 30 分間隔でナイキスト 24 c/d なので高い周波数が見えず使わない。33（2020 年、10 分）と 87（2025 年、200 秒）は
+    観測の年が違い画像の向きも違うので基本にし、帰属未定の星には 200 秒の 108・110 を足す。結果を見る前に決めた。
+  tess_class 列（Collinder 463 で手作業の帰属と合わせて付けた分類）がなければ、再現した周波数のある星を全員 detected_unchecked として扱う。
+  Gaia の近くの星の問い合わせは ARI、だめなら ESA の TAP に切り替える（2026-12 の ARI の 502 対策）。
 出力:
   results/<cl>_tess_attribution_auto.csv   … 星 × 周波数 × セクターの重心と、周波数ごとの判定
   results/<cl>_tess_attribution_auto.log / _cache.jsonl（再開用）
@@ -39,23 +46,38 @@ def amp_at(t, y, f):
     return np.hypot(coef[0], coef[1])
 
 
-def process_star(sid, freqs, ambiguous):
+TAPS = ["https://gaia.ari.uni-heidelberg.de/tap", "https://gea.esac.esa.int/tap-server/tap"]
+
+
+def tap_query(q):
+    import pyvo
+    err = None
+    for url in TAPS:
+        for _ in range(2):
+            try:
+                return pyvo.dal.TAPService(url).run_sync(q).to_table()
+            except Exception as e:
+                err = e
+    raise err
+
+
+def process_star(sid, freqs, ambiguous, base=(58, 78), amb=(58, 59, 78, 79)):
     warnings.filterwarnings("ignore")
     import lightkurve as lk
     import pyvo
     from scipy.ndimage import median_filter
     out = []
     try:
-        tap = pyvo.dal.TAPService("https://gaia.ari.uni-heidelberg.de/tap")
-        me = tap.run_sync(f"SELECT ra, dec, phot_g_mean_mag FROM gaiadr3.gaia_source WHERE source_id={sid}").to_table()[0]
-        stars = tap.run_sync(f"""SELECT source_id, ra, dec, phot_g_mean_mag FROM gaiadr3.gaia_source
-            WHERE 1=CONTAINS(POINT('ICRS',ra,dec), CIRCLE('ICRS',{me['ra']},{me['dec']},0.04)) AND phot_g_mean_mag < 17""").to_table()
+        me = tap_query(f"SELECT ra, dec, phot_g_mean_mag FROM gaiadr3.gaia_source WHERE source_id={sid}")[0]
+        stars = tap_query(f"""SELECT source_id, ra, dec, phot_g_mean_mag FROM gaiadr3.gaia_source
+            WHERE 1=CONTAINS(POINT('ICRS',ra,dec), CIRCLE('ICRS',{me['ra']},{me['dec']},0.04)) AND phot_g_mean_mag < 17""")
         sr = lk.search_tesscut(f"{me['ra']} {me['dec']}")
         avail = {int(str(m).split()[-1]): i for i, m in enumerate(sr.table["mission"])}
-        want = [58, 59, 78, 79] if ambiguous else [58, 78]
+        want = list(amb) if ambiguous else list(base)
         secs = [s for s in want if s in avail]
         if len(secs) < 2:
-            secs = (secs + [s for s in PREF if s in avail and s not in secs])[:4 if ambiguous else 2]
+            pref = list(dict.fromkeys(list(base) + list(amb) + PREF))
+            secs = (secs + [s for s in pref if s in avail and s not in secs])[:4 if ambiguous else 2]
         d = f"{CUT_DIR}/{sid}"
         for sec in secs:
             tpf = None
@@ -128,6 +150,9 @@ def main():
     ap.add_argument("--nfreq", type=int, default=4)
     ap.add_argument("--ids", nargs="*", type=int)
     ap.add_argument("--tag", default="")
+    ap.add_argument("--census-tag", default="")
+    ap.add_argument("--sectors", nargs="*", type=int, default=[58, 78])
+    ap.add_argument("--sectors-amb", nargs="*", type=int, default=[58, 59, 78, 79])
     a = ap.parse_args()
     cl = a.cluster
     stem = f"results/{cl}_tess_attribution_auto{a.tag}"
@@ -139,9 +164,12 @@ def main():
         with log_path.open("a", encoding="utf-8") as f:
             f.write(line + "\n")
 
-    cen = pd.read_csv(f"results/{cl}_tess_census.csv")
-    fr = pd.read_csv(f"results/{cl}_tess_freqs.csv")
+    cen = pd.read_csv(f"results/{cl}_tess_census{a.census_tag}.csv")
+    fr = pd.read_csv(f"results/{cl}_tess_freqs{a.census_tag}.csv")
     fr = fr[~fr.unstable_amp]
+    if "tess_class" not in cen:
+        cen["tess_class"] = np.where(cen.status != "ok", cen.status,
+                                     np.where(cen.n_robust.fillna(0) > 0, "detected_unchecked", "no_detection"))
     sel = cen[cen.tess_class.isin(["detected_unchecked", "detected_ambiguous"])]
     if a.ids:
         sel = cen[cen.source_id.isin(a.ids)]
@@ -152,6 +180,8 @@ def main():
                 d = json.loads(line)
                 if d["status"] == "ok":
                     done[d["source_id"]] = d
+    # iterrows は行を Series にするので、19 桁の source_id が丸められないよう object の列を含む表のまま回す
+    sel = sel.astype({"tess_class": object})
     todo = [r for _, r in sel.iterrows() if int(r.source_id) not in done]
     log(f"{cl}: 帰属判定 {len(sel)} 星、済み {len(sel) - len(todo)}、これから {len(todo)}（{a.workers} 並列）")
     with ProcessPoolExecutor(max_workers=a.workers) as ex:
@@ -159,7 +189,7 @@ def main():
         for r in todo:
             sid = int(r.source_id)
             fs = fr[fr.source_id == sid].sort_values("amp_ppt_median", ascending=False).freq.head(a.nfreq).tolist()
-            futs[ex.submit(process_star, sid, fs, r.tess_class == "detected_ambiguous")] = sid
+            futs[ex.submit(process_star, sid, fs, r.tess_class == "detected_ambiguous", tuple(a.sectors), tuple(a.sectors_amb))] = sid
         for n, fu in enumerate(as_completed(futs), 1):
             d = fu.result()
             done[d["source_id"]] = d
@@ -188,7 +218,10 @@ def main():
         stars.append({"source_id": int(sid), "star_verdict": sv, "n_freq_checked": len(v),
                       "n_own": v.count("own"), "n_contaminated": v.count("contaminated"), "n_ambiguous": v.count("ambiguous"),
                       "unresolved_neighbor": bool(d["close_bright"]), "close_bright": json.dumps(d["close_bright"])})
-    pd.DataFrame(rows).to_csv(f"{stem}.csv", index=False)
+    out = pd.DataFrame(rows)
+    if len(out):  # None を含むと float になって 19 桁の source_id が丸まるので、欠損ありの整数型にする（2026-12-06 修正）
+        out["nearest_star"] = pd.array([r["nearest_star"] for r in rows], dtype="Int64")
+    out.to_csv(f"{stem}.csv", index=False)
     sv = pd.DataFrame(stars)
     sv.to_csv(f"{stem}_stars.csv", index=False)
     log(f"完了: {sv.star_verdict.value_counts().to_dict() if len(sv) else {}}、近接の明るい星あり {int(sv.unresolved_neighbor.sum()) if len(sv) else 0}")

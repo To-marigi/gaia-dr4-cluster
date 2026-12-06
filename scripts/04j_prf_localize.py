@@ -3,6 +3,13 @@
   python scripts/04j_prf_localize.py Collinder_463                      # 04h か手作業で帰属未定だった星全員
   python scripts/04j_prf_localize.py Collinder_463 --ids 5343... --tag _test
   オプション: --workers 3 --nfreq 3
+            --census-tag _bysector（04f の出力の tag）、--auto-tag _bysector（04h の出力の tag）、--sectors 33 87 ...（既定は Collinder 463 のもの）
+  NGC 2287 では（2026-12-06、結果を見る前に決めた）:
+    python scripts/04j_prf_localize.py NGC_2287 --census-tag _bysector --auto-tag _bysector --sectors 33 87 108 109 110 --tag _bysector
+    セクターは 30 分間隔の 6・7 を除く全部（33 は 10 分、87・108・109・110 は 200 秒）。像の当てはめはセクターを足すほど強くなるので、
+    04h の 4 セクターより 109 を 1 つ多く使う。
+    04i の最終台帳（_tess_census_final）や手作業の帰属（_tess_attribution.csv）がない星団では、04f の census と 04h の結果だけから対象を選ぶ。
+  Gaia の近くの星の問い合わせは ARI、だめなら ESA の TAP に切り替える（04h と同じ）。
 出力: results/<cl>_tess_prf_localize<tag>.csv（星 × 周波数 × 候補の星の χ² と確率）、_stars.csv（判定）、.log、_cache.jsonl
 
 考え方（TESS_localize, Higgins & Bell 2023 と同じ発想を簡単にしたもの。パッケージは使わず自前で実装）:
@@ -61,16 +68,29 @@ def fit_sigma(mean_img, px, py, flux):
     return best[1]
 
 
-def process_star(sid, freqs):
+TAPS = ["https://gaia.ari.uni-heidelberg.de/tap", "https://gea.esac.esa.int/tap-server/tap"]
+
+
+def tap_query(q):
+    import pyvo
+    err = None
+    for url in TAPS:
+        for _ in range(2):
+            try:
+                return pyvo.dal.TAPService(url).run_sync(q).to_table()
+            except Exception as e:
+                err = e
+    raise err
+
+
+def process_star(sid, freqs, sectors=tuple(SECTORS)):
     warnings.filterwarnings("ignore")
     import lightkurve as lk
-    import pyvo
     from scipy.ndimage import median_filter
     try:
-        tap = pyvo.dal.TAPService("https://gaia.ari.uni-heidelberg.de/tap")
-        me = tap.run_sync(f"SELECT ra, dec, phot_g_mean_mag FROM gaiadr3.gaia_source WHERE source_id={sid}").to_table()[0]
-        stars = tap.run_sync(f"""SELECT source_id, ra, dec, phot_g_mean_mag FROM gaiadr3.gaia_source
-            WHERE 1=CONTAINS(POINT('ICRS',ra,dec), CIRCLE('ICRS',{me['ra']},{me['dec']},0.045)) AND phot_g_mean_mag < 17""").to_table()
+        me = tap_query(f"SELECT ra, dec, phot_g_mean_mag FROM gaiadr3.gaia_source WHERE source_id={sid}")[0]
+        stars = tap_query(f"""SELECT source_id, ra, dec, phot_g_mean_mag FROM gaiadr3.gaia_source
+            WHERE 1=CONTAINS(POINT('ICRS',ra,dec), CIRCLE('ICRS',{me['ra']},{me['dec']},0.045)) AND phot_g_mean_mag < 17""")
         sids = np.array([int(s) for s in stars["source_id"]])
         gm = np.array(stars["phot_g_mean_mag"], float)
         flux = 10 ** (-0.4 * (gm - 10))
@@ -78,7 +98,7 @@ def process_star(sid, freqs):
         cand = np.where(sep_px <= 3.0)[0]
         sr = lk.search_tesscut(f"{me['ra']} {me['dec']}")
         avail = {int(str(m).split()[-1]): i for i, m in enumerate(sr.table["mission"])}
-        secs = [s for s in SECTORS if s in avail]
+        secs = [s for s in sectors if s in avail]
         chi = {f: np.zeros(len(cand)) for f in freqs}
         chi0 = {f: 0.0 for f in freqs}
         used = []
@@ -168,6 +188,9 @@ def main():
     ap.add_argument("--nfreq", type=int, default=3)
     ap.add_argument("--ids", nargs="*", type=int)
     ap.add_argument("--tag", default="")
+    ap.add_argument("--census-tag", default="")
+    ap.add_argument("--auto-tag", default="")
+    ap.add_argument("--sectors", nargs="*", type=int, default=SECTORS)
     a = ap.parse_args()
     cl = a.cluster
     stem = f"results/{cl}_tess_prf_localize{a.tag}"
@@ -179,11 +202,13 @@ def main():
         with log_path.open("a", encoding="utf-8") as f:
             f.write(line + "\n")
 
-    fin = pd.read_csv(f"results/{cl}_tess_census_final.csv")
-    fr = pd.read_csv(f"results/{cl}_tess_freqs.csv"); fr = fr[~fr.unstable_amp & (fr.freq >= 0.5)]
+    finp = Path(f"results/{cl}_tess_census_final.csv")
+    fin = pd.read_csv(finp if finp.exists() and not a.census_tag else f"results/{cl}_tess_census{a.census_tag}.csv")
+    fr = pd.read_csv(f"results/{cl}_tess_freqs{a.census_tag}.csv"); fr = fr[~fr.unstable_amp & (fr.freq >= 0.5)]
     # 対象は「04h か手作業で帰属未定だった星」（最終台帳は 04i が 04j の結果で書き換えるので、そこからは選ばない）
-    h = pd.read_csv(f"results/{cl}_tess_attribution_auto_stars.csv")
-    man = pd.read_csv(f"results/{cl}_tess_attribution.csv")
+    h = pd.read_csv(f"results/{cl}_tess_attribution_auto{a.auto_tag}_stars.csv")
+    manp = Path(f"results/{cl}_tess_attribution.csv")
+    man = pd.read_csv(manp) if manp.exists() else pd.DataFrame(columns=["source_id", "verdict"])
     man_amb = {s for s, g in man.groupby("source_id") if "own" not in set(g.verdict) and set(g.verdict) != {"contaminated"}}
     amb = (set(h[h.star_verdict == "ambiguous"].source_id) - set(man.source_id)) | man_amb
     sel = fin[fin.source_id.isin(amb)] if not a.ids else fin[fin.source_id.isin(a.ids)]
@@ -195,12 +220,13 @@ def main():
                 if d["status"] == "ok":
                     done[d["source_id"]] = d
     todo = [int(s) for s in sel.source_id if int(s) not in done]
+    log(f"{cl}: census-tag={a.census_tag!r} auto-tag={a.auto_tag!r} セクター {a.sectors}")
     log(f"{cl}: 像の当てはめによる帰属 {len(sel)} 星、済み {len(sel) - len(todo)}、これから {len(todo)}（{a.workers} 並列）")
     with ProcessPoolExecutor(max_workers=a.workers) as ex:
         futs = {}
         for sid in todo:
             fs = fr[fr.source_id == sid].sort_values("amp_ppt_median", ascending=False).freq.head(a.nfreq).tolist()
-            futs[ex.submit(process_star, sid, fs)] = sid
+            futs[ex.submit(process_star, sid, fs, tuple(a.sectors))] = sid
         for n, fu in enumerate(as_completed(futs), 1):
             d = fu.result()
             done[d["source_id"]] = d
