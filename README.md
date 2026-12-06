@@ -74,6 +74,7 @@ python scripts/04i_census_summary.py Collinder_463
 | `02b_dr4_crossmatch.py` / `02c_dr4_vs_ledger.py` | DR4 の変光の判定を取って、台帳・DR3 と並べる |
 | `06b_blog_figures_dr4.py` | ブログ DR4 編の図 4 枚 → `results/blog_figs/fig3〜6` |
 | `07b_fetch_dr4_epochs.py` | 帰属確認済みの星の DR4 時系列を ESA の DataLink から取る |
+| `08_vsx_package.py` | VSX 提出用の表・位相折り畳み図・光度曲線データ（8 星）→ `results/vsx_package/`（中身と値の出どころは同じ場所の README.md。提出はユーザーが行う） |
 
 ### 6. DR4（2026-12-02 公開、照合済み）
 ```

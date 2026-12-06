@@ -20,3 +20,6 @@ data/_dr4_query_cache/
 data/gaia_epoch_dr4_raw/
 data/gaia_epoch_dr4/
 data/gaia_epoch_dr4_strict/
+
+# VSX 提出用の材料（08 の出力。発見者の本名を含むので公開しない）
+results/vsx_package/
