@@ -11,7 +11,7 @@
     振幅はモデル幅（多周期の星は全周波数のモデル tess_multifreq_model_ptp_ppt、他は主成分のモデル tess_model_ptp_ppt。
     534354409061667072 と 534451647121364608 は 2 つがほぼ同じなので全周波数の方に揃える）。
     ppt から等級: Δm = 2.5 log10((1 + p/2) / (1 − p/2))、p = 両振幅（相対フラックス）。
-  - 534451647121364608 の型は ROT:。ほかの 7 星の型は提案（type_status=proposed）で、ユーザーの確認待ち。
+  - 型は 8 星とも確定（2026-12-07）。534451647121364608 は ROT:。534269093831472640 は提案の GDOR: から DSCT+GDOR: に変えた（7.67 c/d の成分が残るため、ユーザーの判断）。ほかは提案どおり。
   - エポックは VSX が HJD で持つ（検索で確認、公式のフォームでは未確認）ので、BJD_TDB から HJD（UTC）に直した値も出す。
     地心での時刻を BJD − 太陽系重心への光の時間（1 回反復）で出し、そこに太陽中心への光の時間を足し、時刻系を UTC にする。
 """
@@ -28,13 +28,13 @@ OUT = Path("results/vsx_package/Collinder_463_vsx_final.csv")
 GROUP1 = {"534334957151722112"}
 TYPES = {  # (型, 状態, 根拠)。proposed はユーザーの確認待ち
     "534451647121364608": ("ROT:", "confirmed", "P=2.28 d non-sinusoidal (sharp max, flat min) in both TESS and Gaia; no unequal minima expected for ELL"),
-    "534296341103901824": ("DSCT", "proposed", "17.47, 31.65, 16.43, 16.14 c/d"),
-    "534334957151722112": ("DSCT", "proposed", "30.43 c/d (above 30-min Nyquist; seen only in 200-s/10-min sectors), plus 13-20 c/d"),
-    "534369802224109568": ("DSCT+GDOR:", "proposed", "several 2.5-4.1 c/d plus 20.26 c/d"),
-    "534355233695381632": ("DSCT+GDOR:", "proposed", "2.87-3.27 c/d group plus 10.42, 11.55 c/d; Gaia DR4 class SOLARLIKE"),
-    "534269093831472640": ("GDOR:", "proposed", "3.279 and 3.158 c/d of similar amplitude, 6.556 c/d near 2x3.279"),
-    "534294210800172160": ("GDOR:", "proposed", "1.069 and 1.203 c/d, 4.95 c/d; Gaia DR4 class SOLARLIKE (ROT possible)"),
-    "534354409061667072": ("ROT:", "proposed", "single 3.12 c/d sinusoid; Gaia DR4 class SOLARLIKE"),
+    "534296341103901824": ("DSCT", "confirmed", "17.47, 31.65, 16.43, 16.14 c/d"),
+    "534334957151722112": ("DSCT", "confirmed", "30.43 c/d (above 30-min Nyquist; seen only in 200-s/10-min sectors), plus 13-20 c/d"),
+    "534369802224109568": ("DSCT+GDOR:", "confirmed", "several 2.5-4.1 c/d plus 20.26 c/d"),
+    "534355233695381632": ("DSCT+GDOR:", "confirmed", "2.87-3.27 c/d group plus 10.42, 11.55 c/d; Gaia DR4 class SOLARLIKE"),
+    "534269093831472640": ("DSCT+GDOR:", "confirmed", "3.279 and 3.158 c/d of similar amplitude, 6.556 c/d near 2x3.279, 7.674 c/d component"),
+    "534294210800172160": ("GDOR:", "confirmed", "1.069 and 1.203 c/d, 4.95 c/d; Gaia DR4 class SOLARLIKE (ROT possible)"),
+    "534354409061667072": ("ROT:", "confirmed", "single 3.12 c/d sinusoid; Gaia DR4 class SOLARLIKE"),
 }
 MULTI_SAME = {"534354409061667072", "534451647121364608"}
 
