@@ -1,5 +1,11 @@
 """手順4i: TESS センサスの最終集計（04f の検出 ＋ 手作業の帰属判定 ＋ 04h の自動の帰属判定）。
 使い方: python scripts/04i_census_summary.py Collinder_463 [--floor 0.8]
+  NGC 2287（2026-12-07）: python scripts/04i_census_summary.py NGC_2287 --census-tag _bysector --auto-tag _bysector --tag _bysector
+    --census-tag は 04f の出力の tag、--auto-tag は 04h・04j の出力の tag、--tag は出力の名前に付ける tag。
+    手作業の帰属（_tess_attribution.csv）がない星団では、04j → 04h だけで決める。
+    census に only_below_0.5 列がなければ「振幅の安定した再現周波数の最大が 0.5 c/d 未満」で作る（Collinder 463 の列と 162 星すべてで一致を確認）。
+    dr3_flag 列がなければ results/<cl>_members_p0.0_dr3vari.csv の phot_variable_flag から付ける（表にない星は NOT_AVAILABLE）。
+    DR4 の判定（results/<cl>_members_p0.0_dr4vari.csv があれば）を dr4_flag 列として足す。組の単位（group_unit）も列に残す。
 入力:  results/<cl>_tess_census.csv、_tess_freqs.csv、_tess_attribution.csv（手作業）、_tess_attribution_auto_stars.csv（04h）、_tess_prf_localize_stars.csv（04j、あれば）
 出力:  results/<cl>_tess_census_final.csv（1 星 1 行、final_class 列）、results/<cl>_tess_census_summary.json
 
@@ -24,13 +30,28 @@ import pandas as pd
 ap = argparse.ArgumentParser()
 ap.add_argument("cluster")
 ap.add_argument("--floor", type=float, default=0.8)
+ap.add_argument("--census-tag", default="")
+ap.add_argument("--auto-tag", default="")
+ap.add_argument("--tag", default="")
 a = ap.parse_args()
 cl = a.cluster
 
-cen = pd.read_csv(f"results/{cl}_tess_census.csv")
-fr = pd.read_csv(f"results/{cl}_tess_freqs.csv"); fr = fr[~fr.unstable_amp]
-man = pd.read_csv(f"results/{cl}_tess_attribution.csv")
-auto_p = Path(f"results/{cl}_tess_attribution_auto_stars.csv")
+cen = pd.read_csv(f"results/{cl}_tess_census{a.census_tag}.csv")
+fr = pd.read_csv(f"results/{cl}_tess_freqs{a.census_tag}.csv"); fr = fr[~fr.unstable_amp]
+if "only_below_0.5" not in cen:
+    cen["only_below_0.5"] = cen.source_id.map(fr.groupby("source_id").freq.max() < 0.5).eq(True)
+if "dr3_flag" not in cen:
+    v3 = pd.read_csv(f"results/{cl}_members_p0.0_dr3vari.csv")
+    cen["dr3_flag"] = cen.source_id.map(dict(zip(v3.source_id, v3.phot_variable_flag))).fillna("NOT_AVAILABLE")
+v4p = Path(f"results/{cl}_members_p0.0_dr4vari.csv")
+if v4p.exists() and "dr4_flag" not in cen:
+    v4 = pd.read_csv(v4p)
+    cen["dr4_flag"] = cen.source_id.map(dict(zip(v4.dr3_source_id, v4.phot_variable_flag)))
+if "group_unit" not in cen:
+    cen["group_unit"] = "consecutive"
+manp = Path(f"results/{cl}_tess_attribution.csv")
+man = pd.read_csv(manp) if manp.exists() else pd.DataFrame(columns=["source_id", "verdict"])
+auto_p = Path(f"results/{cl}_tess_attribution_auto{a.auto_tag}_stars.csv")
 auto = pd.read_csv(auto_p) if auto_p.exists() else pd.DataFrame(columns=["source_id", "star_verdict", "unresolved_neighbor"])
 
 man_star = {}
@@ -40,7 +61,7 @@ for sid, g in man.groupby("source_id"):
 auto_star = dict(zip(auto.source_id, auto.star_verdict))
 unres = dict(zip(auto.source_id, auto.unresolved_neighbor))
 # 04j（複数セクターの像の当てはめ）が未定以外を出した星は、04h より優先する
-prf_p = Path(f"results/{cl}_tess_prf_localize_stars.csv")
+prf_p = Path(f"results/{cl}_tess_prf_localize{a.auto_tag}_stars.csv")
 prf_star = {}
 if prf_p.exists():
     prf = pd.read_csv(prf_p)
@@ -76,7 +97,7 @@ cen["attribution_source"] = cen.source_id.map(source)
 cen["unresolved_neighbor"] = cen.source_id.map(lambda s: bool(unres.get(s, False)))
 mx = fr.groupby("source_id").amp_ppt_median.max()
 cen["max_amp_ppt"] = cen.source_id.map(mx)
-cen.to_csv(f"results/{cl}_tess_census_final.csv", index=False)
+cen.to_csv(f"results/{cl}_tess_census_final{a.tag}.csv", index=False)
 
 ok = cen[cen.status == "ok"].copy()
 bins = [0, 11, 12, 13, 14, 14.5]
@@ -97,14 +118,19 @@ for gb, g in ok.groupby("Gbin", observed=True):
                  "rate_lower": round(isatt.sum() / n, 3), "rate_upper": round((isatt | isamb).sum() / n, 3),
                  "rate_floor_lower": round((isatt & big).sum() / n, 3), "rate_floor_upper": round(((isatt | isamb) & big).sum() / n, 3),
                  "median_limit_0.4-5_ppt": round(lim, 3)})
-summary = {"cluster": cl, "n_members_p05_G155": len(cen), "status": cen.status.value_counts().to_dict(),
+summary = {"cluster": cl, "census_tag": a.census_tag, "auto_tag": a.auto_tag, "group_unit": str(cen.group_unit.iloc[0]),
+           "n_members_p05_G155": len(cen), "status": cen.status.value_counts().to_dict(),
            "final_class": cen.final_class.value_counts().to_dict(),
            "attributed_with_unresolved_neighbor": int(att.unresolved_neighbor.sum()),
            "by_G": rate, "floor_ppt": a.floor,
            "dr3_vs_tess": pd.crosstab(ok.dr3_flag, ok.final_class).to_dict(),
            "run_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")}
-Path(f"results/{cl}_tess_census_summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
+if "dr4_flag" in ok:
+    summary["dr4_vs_tess"] = pd.crosstab(ok.dr4_flag, ok.final_class).to_dict()
+Path(f"results/{cl}_tess_census_summary{a.tag}.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
 print(tab.to_string())
 print(pd.DataFrame(rate).to_string(index=False))
 print(pd.crosstab(ok.dr3_flag, ok.final_class).to_string())
+if "dr4_flag" in ok:
+    print(pd.crosstab(ok.dr4_flag, ok.final_class).to_string())
 print("attributed のうち近接の明るい星あり:", summary["attributed_with_unresolved_neighbor"])

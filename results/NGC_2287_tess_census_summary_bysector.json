@@ -1,0 +1,130 @@
+{
+  "cluster": "NGC_2287",
+  "census_tag": "_bysector",
+  "auto_tag": "_bysector",
+  "group_unit": "nan",
+  "n_members_p05_G155": 325,
+  "status": {
+    "ok": 202,
+    "no_qlp": 117,
+    "no_qlp_for_target": 6
+  },
+  "final_class": {
+    "no_detection": 137,
+    "no_qlp": 117,
+    "attributed": 28,
+    "contaminated": 17,
+    "ambiguous": 12,
+    "low_conf_below_0.5": 8,
+    "no_qlp_for_target": 6
+  },
+  "attributed_with_unresolved_neighbor": 0,
+  "by_G": [
+    {
+      "G": "(0.0, 11.0]",
+      "n_qlp": 49,
+      "attributed": 5,
+      "ambiguous": 4,
+      "rate_lower": 0.102,
+      "rate_upper": 0.184,
+      "rate_floor_lower": 0.02,
+      "rate_floor_upper": 0.041,
+      "median_limit_0.4-5_ppt": 0.106
+    },
+    {
+      "G": "(11.0, 12.0]",
+      "n_qlp": 47,
+      "attributed": 10,
+      "ambiguous": 0,
+      "rate_lower": 0.213,
+      "rate_upper": 0.213,
+      "rate_floor_lower": 0.106,
+      "rate_floor_upper": 0.106,
+      "median_limit_0.4-5_ppt": 0.23
+    },
+    {
+      "G": "(12.0, 13.0]",
+      "n_qlp": 52,
+      "attributed": 10,
+      "ambiguous": 4,
+      "rate_lower": 0.192,
+      "rate_upper": 0.269,
+      "rate_floor_lower": 0.154,
+      "rate_floor_upper": 0.212,
+      "median_limit_0.4-5_ppt": 0.435
+    },
+    {
+      "G": "(13.0, 14.0]",
+      "n_qlp": 52,
+      "attributed": 3,
+      "ambiguous": 4,
+      "rate_lower": 0.058,
+      "rate_upper": 0.135,
+      "rate_floor_lower": 0.058,
+      "rate_floor_upper": 0.135,
+      "median_limit_0.4-5_ppt": 0.823
+    },
+    {
+      "G": "(14.0, 14.5]",
+      "n_qlp": 2,
+      "attributed": 0,
+      "ambiguous": 0,
+      "rate_lower": 0.0,
+      "rate_upper": 0.0,
+      "rate_floor_lower": 0.0,
+      "rate_floor_upper": 0.0,
+      "median_limit_0.4-5_ppt": 1.049
+    }
+  ],
+  "floor_ppt": 0.8,
+  "dr3_vs_tess": {
+    "ambiguous": {
+      "NOT_AVAILABLE": 10,
+      "VARIABLE": 2
+    },
+    "attributed": {
+      "NOT_AVAILABLE": 25,
+      "VARIABLE": 3
+    },
+    "contaminated": {
+      "NOT_AVAILABLE": 16,
+      "VARIABLE": 1
+    },
+    "low_conf_below_0.5": {
+      "NOT_AVAILABLE": 7,
+      "VARIABLE": 1
+    },
+    "no_detection": {
+      "NOT_AVAILABLE": 121,
+      "VARIABLE": 16
+    }
+  },
+  "run_utc": "2026-12-07T10:34:38+00:00",
+  "dr4_vs_tess": {
+    "ambiguous": {
+      "NON_VARIABLE": 5,
+      "POSSIBLE": 3,
+      "VARIABLE": 4
+    },
+    "attributed": {
+      "NON_VARIABLE": 5,
+      "POSSIBLE": 6,
+      "VARIABLE": 17
+    },
+    "contaminated": {
+      "NON_VARIABLE": 7,
+      "POSSIBLE": 6,
+      "VARIABLE": 4
+    },
+    "low_conf_below_0.5": {
+      "NON_VARIABLE": 2,
+      "POSSIBLE": 0,
+      "VARIABLE": 6
+    },
+    "no_detection": {
+      "NON_VARIABLE": 52,
+      "POSSIBLE": 35,
+      "VARIABLE": 50
+    }
+  }
+}
